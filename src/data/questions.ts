@@ -226,7 +226,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["load", "uptime"],
     type: "Conceptual",
-    answer: "An exponentially weighted average of runnable threads plus uninterruptible (D) threads over 1, 5, and 15 minutes — not a CPU percentage.",
+    answer: "An exponentially weighted average of runnable threads plus uninterruptible (D) threads over 1, 5, and 15 minutes, not a CPU percentage.",
     explanation: "Compare to the number of CPUs as a saturation hint.",
     relatedTopics: ["performance-basics"],
   },
@@ -259,7 +259,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["tcp", "firewall"],
     type: "Troubleshooting",
-    answer: "Refused: packet reached a stack that sent RST (nothing listening, or explicit reject). Timed out: SYN dropped or no route — often a filter or blackhole.",
+    answer: "Refused: packet reached a stack that sent RST (nothing listening, or explicit reject). Timed out: SYN dropped or no route, often a filter or blackhole.",
     explanation: "ping success does not prove the TCP port is open.",
     relatedTopics: ["net-fundamentals", "tcp-and-sockets"],
   },
@@ -523,7 +523,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Bash"],
     tags: ["set", "scripting"],
     type: "Conceptual",
-    answer: "Exit on command failure, error on unset variables, and fail pipelines if any stage fails — with known edge cases.",
+    answer: "Exit on command failure, error on unset variables, and fail pipelines if any stage fails, with known edge cases.",
     explanation: "Conditionals and some commands still need explicit handling.",
     relatedTopics: ["bash-scripting"],
   },
@@ -550,7 +550,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     relatedTopics: ["env-and-path"],
   },
   {
-    question: "Interactive vs login Bash — why does cron differ?",
+    question: "Interactive vs login Bash, why does cron differ?",
     category: "Bash",
     difficulty: "Intermediate",
     operatingSystem: ["Linux", "Bash"],
@@ -711,7 +711,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["strace", "syscall"],
     type: "Conceptual",
-    answer: "The system calls a process makes and their return values — openat, connect, write, etc.",
+    answer: "The system calls a process makes and their return values, openat, connect, write, etc.",
     explanation: "Use -f to follow forks. Overhead can be high.",
     relatedTopics: ["architecture"],
   },
@@ -727,7 +727,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     relatedTopics: ["systemd", "production-linux"],
   },
   {
-    question: "High CPU — first tools?",
+    question: "High CPU, first tools?",
     category: "Troubleshooting",
     difficulty: "Intermediate",
     operatingSystem: ["Linux"],
@@ -738,7 +738,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     relatedTopics: ["performance-basics"],
   },
   {
-    question: "SSH connection hangs after password or key — what next?",
+    question: "SSH connection hangs after password or key, what next?",
     category: "Troubleshooting",
     difficulty: "Intermediate",
     operatingSystem: ["Linux"],
@@ -909,7 +909,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux", "Unix"],
     tags: ["uniq", "sort"],
     type: "Conceptual",
-    answer: "Adjacent duplicates only — sort first for global uniqueness.",
+    answer: "Adjacent duplicates only, sort first for global uniqueness.",
     explanation: "sort -u can do both.",
     relatedTopics: ["pipes-redirection"],
   },
@@ -920,7 +920,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["tee", "sudo"],
     type: "How would you",
-    answer: "command | sudo tee /etc/file >/dev/null — redirection after sudo would still be the user's shell.",
+    answer: "command | sudo tee /etc/file >/dev/null, redirection after sudo would still be the user's shell.",
     explanation: "sudo echo > /etc/file does not elevate the redirect.",
     relatedTopics: ["pipes-redirection"],
   },
@@ -958,7 +958,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     relatedTopics: ["net-fundamentals"],
   },
   {
-    question: "BusyBox vs GNU coreutils — why care?",
+    question: "BusyBox vs GNU coreutils, why care?",
     category: "Linux Fundamentals",
     difficulty: "Intermediate",
     operatingSystem: ["Linux"],
@@ -1020,7 +1020,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     tags: ["dev"],
     type: "Conceptual",
     answer: "/dev/zero supplies infinite NUL bytes. /dev/urandom supplies cryptographically suitable random bytes on modern Linux without blocking like historical /dev/random.",
-    explanation: "Do not use /dev/urandom to fill disks when seeking zeros — use fallocate or truncate when appropriate.",
+    explanation: "Do not use /dev/urandom to fill disks when seeking zeros, use fallocate or truncate when appropriate.",
     relatedTopics: ["fhs-deep-dive"],
   },
   {
@@ -1085,7 +1085,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["overlay"],
     type: "Conceptual",
-    answer: "A union filesystem stacking a writable upper layer over lower layers — image layers in containers.",
+    answer: "A union filesystem stacking a writable upper layer over lower layers, image layers in containers.",
     explanation: "Whiteout files represent deletions.",
     relatedTopics: ["namespaces-cgroups"],
   },
@@ -1173,7 +1173,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["dhcp"],
     type: "Conceptual",
-    answer: "Typically an IP address, mask, gateway, DNS servers, and lease time — among other options.",
+    answer: "Typically an IP address, mask, gateway, DNS servers, and lease time, among other options.",
     explanation: "Static configs skip DHCP.",
     relatedTopics: ["name-resolution"],
   },
@@ -1283,7 +1283,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["load"],
     type: "Output",
-    answer: "On average one thread was runnable or in D state — roughly fully busy, not 1% CPU.",
+    answer: "On average one thread was runnable or in D state, roughly fully busy, not 1% CPU.",
     explanation: "On 8 CPUs, load 1 is light.",
     relatedTopics: ["performance-basics"],
   },
@@ -1306,7 +1306,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     tags: ["scheduler"],
     type: "Conceptual",
     answer: "The kernel saving/restoring CPU state when changing threads. Excessive cs in vmstat can mean too many threads or lock contention.",
-    explanation: "Not always bad — interactive systems switch often.",
+    explanation: "Not always bad, interactive systems switch often.",
     relatedTopics: ["performance-basics"],
   },
   {
@@ -1415,7 +1415,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["prctl"],
     type: "Conceptual",
-    answer: "A process that adopts orphans in its subtree instead of PID 1, via prctl PR_SET_CHILD_SUBREAPER — used by systemd user managers and some container runtimes.",
+    answer: "A process that adopts orphans in its subtree instead of PID 1, via prctl PR_SET_CHILD_SUBREAPER, used by systemd user managers and some container runtimes.",
     explanation: "Linux-specific.",
     relatedTopics: ["process-control"],
   },
@@ -1492,7 +1492,7 @@ const conceptual: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["sysfs"],
     type: "Conceptual",
-    answer: "sysfs exports a structured kernel object tree: devices, modules, block, class — used by udev and operators.",
+    answer: "sysfs exports a structured kernel object tree: devices, modules, block, class, used by udev and operators.",
     explanation: "Not for user documents.",
     relatedTopics: ["fhs-deep-dive"],
   },
@@ -1835,7 +1835,7 @@ const famousInterview: Omit<InterviewQuestion, "id">[] = [
     operatingSystem: ["Linux"],
     tags: ["namespaces", "cgroups"],
     type: "Conceptual",
-    answer: "Namespaces change what a process can see (PID, mount, net, user…). cgroups limit what it can burn (CPU, memory, I/O). Together they make containers — still one kernel.",
+    answer: "Namespaces change what a process can see (PID, mount, net, user…). cgroups limit what it can burn (CPU, memory, I/O). Together they make containers: still one kernel.",
     explanation: "A VM has a separate kernel. Docker on Mac runs a Linux VM to provide namespaces.",
     relatedTopics: ["namespaces-cgroups"],
   },
@@ -1858,7 +1858,7 @@ const famousInterview: Omit<InterviewQuestion, "id">[] = [
     tags: ["lsof", "unlink"],
     type: "What happens when",
     answer: "A process still has the file open. The inode is freed only after the last close. lsof +L1 / grep deleted, then truncate or restart the writer.",
-    explanation: "du may drop while df stays high — classic signature.",
+    explanation: "du may drop while df stays high, classic signature.",
     relatedTopics: ["inodes-and-links", "lvm-and-fstab"],
   },
   {
@@ -1880,11 +1880,11 @@ const famousInterview: Omit<InterviewQuestion, "id">[] = [
     tags: ["posix", "sh"],
     type: "Why",
     answer: "POSIX defines a portable sh and utilities. Debian /bin/sh is often dash, which has no arrays or [[ ]]. Use POSIX sh when the script must run everywhere.",
-    explanation: "#!/usr/bin/env bash is fine when you need Bash — just do not label it portable.",
+    explanation: "#!/usr/bin/env bash is fine when you need Bash, just do not label it portable.",
     relatedTopics: ["unix-posix", "bash-scripting"],
   },
   {
-    question: "setuid on a script — does it work on Linux?",
+    question: "setuid on a script, does it work on Linux?",
     category: "Security",
     difficulty: "Intermediate",
     operatingSystem: ["Linux"],
@@ -1906,7 +1906,7 @@ const famousInterview: Omit<InterviewQuestion, "id">[] = [
     relatedTopics: ["remote-access"],
   },
   {
-    question: "ext4 vs XFS — when do teams pick each?",
+    question: "ext4 vs XFS, when do teams pick each?",
     category: "Storage",
     difficulty: "Advanced",
     operatingSystem: ["Linux"],
@@ -2044,10 +2044,10 @@ const mcqBank: Mcq[] = [
   },
   {
     question: "A process shows state Z in `ps`. What will `kill -9` on it do?",
-    answer: "Nothing — it has already exited and is waiting to be reaped",
+    answer: "Nothing: it has already exited and is waiting to be reaped",
     choices: [
       "Terminate it immediately",
-      "Nothing — it has already exited and is waiting to be reaped",
+      "Nothing: it has already exited and is waiting to be reaped",
       "Restart it under a new PID",
       "Force its parent to exit",
     ],
@@ -2118,26 +2118,26 @@ const mcqBank: Mcq[] = [
   },
   {
     question: "On a 4-core machine, a load average of 4.00 means:",
-    answer: "Roughly one runnable or uninterruptible task per core — fully busy, not necessarily overloaded",
+    answer: "Roughly one runnable or uninterruptible task per core: fully busy, not necessarily overloaded",
     choices: [
       "CPU usage is 400%",
-      "Roughly one runnable or uninterruptible task per core — fully busy, not necessarily overloaded",
+      "Roughly one runnable or uninterruptible task per core: fully busy, not necessarily overloaded",
       "Four processes have crashed",
       "The machine is idle",
     ],
     category: "Performance",
     difficulty: "Intermediate",
     explanation:
-      "Linux load counts tasks in R (runnable) and D (uninterruptible, usually I/O) state. A load of 4 on 4 cores is saturation, not overload — and a high load driven by D-state means storage, not CPU.",
+      "Linux load counts tasks in R (runnable) and D (uninterruptible, usually I/O) state. A load of 4 on 4 cores is saturation, not overload, and a high load driven by D-state means storage, not CPU.",
     tags: ["load-average", "uptime"],
     topic: "performance-basics",
   },
   {
     question: "`free -h` shows very little free memory but plenty available. Is that a problem?",
-    answer: "No — the kernel uses spare RAM as page cache and reclaims it on demand",
+    answer: "No: the kernel uses spare RAM as page cache and reclaims it on demand",
     choices: [
       "Yes, the machine is about to OOM",
-      "No — the kernel uses spare RAM as page cache and reclaims it on demand",
+      "No: the kernel uses spare RAM as page cache and reclaims it on demand",
       "Yes, swap must be increased",
       "Only if swap is disabled",
     ],
@@ -2203,7 +2203,7 @@ const mcqBank: Mcq[] = [
     category: "Bash",
     difficulty: "Intermediate",
     explanation:
-      "The cwd is per-process state. An external `cd` would fork, change its own directory, and exit — leaving the shell exactly where it was.",
+      "The cwd is per-process state. An external `cd` would fork, change its own directory, and exit: leaving the shell exactly where it was.",
     tags: ["builtin", "cd"],
     topic: "terminal-shell",
   },
@@ -2326,7 +2326,7 @@ const mcqBank: Mcq[] = [
     category: "Troubleshooting",
     difficulty: "Intermediate",
     explanation:
-      "'active (running)' only means the main process is alive. It can be serving errors, bound to the wrong interface, or blocked by a firewall — the logs and `ss -ltnp` tell you which.",
+      "'active (running)' only means the main process is alive. It can be serving errors, bound to the wrong interface, or blocked by a firewall. The logs and `ss -ltnp` tell you which.",
     tags: ["systemd", "journalctl"],
     topic: "systemd",
   },
@@ -2342,7 +2342,7 @@ const mcqBank: Mcq[] = [
     category: "Permissions",
     difficulty: "Beginner",
     explanation:
-      "It is almost never the right fix. If a service cannot read a file, correct the ownership or group instead — 777 makes the file writable by every account on the host.",
+      "It is almost never the right fix. If a service cannot read a file, correct the ownership or group instead: 777 makes the file writable by every account on the host.",
     tags: ["chmod", "security"],
     topic: "mode-bits",
   },
@@ -2358,7 +2358,7 @@ const mcqBank: Mcq[] = [
     category: "Security",
     difficulty: "Beginner",
     explanation:
-      "sudo gives per-command authorisation, logging in /var/log/auth.log or the journal, and policy in /etc/sudoers — none of which a shared root password provides.",
+      "sudo gives per-command authorisation, logging in /var/log/auth.log or the journal, and policy in /etc/sudoers, none of which a shared root password provides.",
     tags: ["sudo", "least-privilege"],
     topic: "linux-security",
   },
@@ -2417,7 +2417,7 @@ const mcqBank: Mcq[] = [
     category: "Filesystem",
     difficulty: "Intermediate",
     explanation:
-      "procfs is a virtual filesystem — the files have no on-disk backing and are produced when read. That is why their sizes usually show as 0.",
+      "procfs is a virtual filesystem: the files have no on-disk backing and are produced when read. That is why their sizes usually show as 0.",
     tags: ["proc", "virtual-filesystem"],
     topic: "directory-map",
   },
@@ -2643,7 +2643,7 @@ const assembled: InterviewQuestion[] = [
 ];
 
 /**
- * The same question can legitimately be reached from more than one source —
+ * The same question can legitimately be reached from more than one source: 
  * a hand-written entry and a lesson that asks it too, or two commands whose
  * concepts overlap. Showing it twice in a list is just a mistake, so the
  * first occurrence wins and the rest are dropped. Ids stay stable; the
@@ -2662,5 +2662,5 @@ export const questions: InterviewQuestion[] = (() => {
 export const questionCategories = [...new Set(questions.map((x) => x.category))].sort();
 export const questionCount = questions.length;
 
-/** Only these feed the quiz engine — a quiz needs real distractors. */
+/** Only these feed the quiz engine: a quiz needs real distractors. */
 export const mcqQuestionCount = questions.filter((x) => x.choices?.length).length;

@@ -22,7 +22,7 @@ const baseTopics: Topic[] = [
     difficulty: "Beginner",
     minutes: 18,
     summary:
-      "Linux itself is only the kernel — the part that drives the hardware. A usable system is that kernel plus everything around it: the shell, the commands, the libraries, packaged together as a distribution.",
+      "Linux itself is only the kernel: the part that drives the hardware. A usable system is that kernel plus everything around it: the shell, the commands, the libraries, packaged together as a distribution.",
     why: "Every later topic assumes you know what the kernel does versus what a distro ships around it.",
     prerequisites: [],
     references: [kernelRef, { label: "GNU Operating System", href: "https://www.gnu.org/" }],
@@ -51,34 +51,34 @@ const baseTopics: Topic[] = [
         title: "Kernel, userland, distribution",
         takeaway: "The kernel talks to hardware. Userland is everything else you can run. A distribution is somebody's chosen combination of the two.",
         simple:
-          "These three words get used constantly and are rarely defined, so here they are plainly. The kernel is the single program that is allowed to drive the hardware — it shares the processor between your programs, hands out memory, and owns the disks and the network card. Userland is everything else: the shell you type into, commands like ls and cp, the libraries programs rely on, the login screen. A distribution is a particular kernel and a particular userland, picked and packaged by someone so the whole thing installs and boots. Ubuntu is a distribution. Linux is the kernel inside it.",
+          "These three words get used constantly and are rarely defined, so here they are plainly. The kernel is the single program that is allowed to drive the hardware. It shares the processor between your programs, hands out memory, and owns the disks and the network card. Userland is everything else: the shell you type into, commands like ls and cp, the libraries programs rely on, the login screen. A distribution is a particular kernel and a particular userland, picked and packaged by someone so the whole thing installs and boots. Ubuntu is a distribution. Linux is the kernel inside it.",
         technical:
           "The reason the vocabulary exists is that the two halves really are independent, and the same kernel appears under wildly different userlands. Ubuntu pairs it with GNU tools and glibc. Alpine pairs it with BusyBox and musl, which is why an Ubuntu-built binary often will not start there. Android pairs it with neither and has no ordinary shell by default. All three are the Linux kernel. If somebody says a program runs on Linux, that statement is incomplete until you know which userland, because the kernel interface is stable and the userland is not.",
         analogy:
-          "The kernel is the engine and the gearbox: essential, and you never touch it directly. Userland is the dashboard, pedals, radio and seats — everything you actually operate. A distribution is the finished car a manufacturer decided to sell, with its own choice of each.",
+          "The kernel is the engine and the gearbox: essential, and you never touch it directly. Userland is the dashboard, pedals, radio and seats. Everything you actually operate. A distribution is the finished car a manufacturer decided to sell, with its own choice of each.",
         example: {
           command: "ls /boot/vmlinuz-* && which ls",
           output: "/boot/vmlinuz-6.8.0-40-generic\n/usr/bin/ls",
           explanation:
-            "The first path is the kernel itself — one compressed file that the bootloader loads. The second is an ordinary program sitting in an ordinary directory, which you could delete. That is the whole distinction in two lines: one file runs the machine, everything else is replaceable software.",
+            "The first path is the kernel itself. One compressed file that the bootloader loads. The second is an ordinary program sitting in an ordinary directory, which you could delete. That is the whole distinction in two lines: one file runs the machine, everything else is replaceable software.",
         },
         mistakes: [
           "Using the word Linux for all three meanings in one sentence and confusing everybody, including yourself.",
           "Expecting a binary built on one distribution to run on any Linux. It depends on the userland, especially the C library.",
         ],
         practices: [
-          "When reporting a problem, state the distribution and version, not just Linux — the kernel is rarely the part that differs.",
+          "When reporting a problem, state the distribution and version, not just Linux. The kernel is rarely the part that differs.",
           "Keep the three words distinct when you speak: it is the fastest way to sound like you have administered a system rather than only read about one.",
         ],
         exercise: {
           prompt: "Run uname -r for the kernel and cat /etc/os-release for the distribution. Then run which bash to find a userland program on disk.",
           solution:
-            "uname -r gives a kernel release such as 6.8.0-40-generic; os-release names the distribution, for example Ubuntu 24.04; and bash turns up at /usr/bin/bash, an ordinary file. Kernel, distribution, userland — one command each.",
+            "uname -r gives a kernel release such as 6.8.0-40-generic; os-release names the distribution, for example Ubuntu 24.04; and bash turns up at /usr/bin/bash, an ordinary file. Kernel, distribution, userland. One command each.",
         },
         interview: {
           question: "What is the difference between the kernel and userland?",
           answer:
-            "The kernel runs in privileged mode and owns the hardware — scheduling, memory, drivers, filesystems. Userland is every program outside it, running unprivileged and reaching the hardware only by making system calls. They are separable, which is why Ubuntu, Alpine and Android can all run the Linux kernel with entirely different userlands.",
+            "The kernel runs in privileged mode and owns the hardware: scheduling, memory, drivers, filesystems. Userland is every program outside it, running unprivileged and reaching the hardware only by making system calls. They are separable, which is why Ubuntu, Alpine and Android can all run the Linux kernel with entirely different userlands.",
         },
         related: ["architecture", "kernel-and-gnu"],
         whereUsed: ["Explaining to a colleague why their Ubuntu binary exits instantly inside an Alpine container."],
@@ -87,9 +87,9 @@ const baseTopics: Topic[] = [
         id: "linux-kernel",
         title: "The Linux kernel",
         simple:
-          "The kernel is the one program with real power over the machine. It is loaded at boot and runs until shutdown, and it alone may command the hardware directly. Everything else — your shell, your browser, the login screen — runs with restricted privilege and has to ask it for anything real. The things it does are the things no program can be trusted to do for itself: deciding which process gets the processor next, handing out and reclaiming memory, reading and writing disks, moving network packets. Linux is one such kernel, and it is specifically this program that the name refers to.",
+          "The kernel is the one program with real power over the machine. It is loaded at boot and runs until shutdown, and it alone may command the hardware directly. Everything else (your shell, your browser, the login screen) run with restricted privilege and has to ask it for anything real. The things it does are the things no program can be trusted to do for itself: deciding which process gets the processor next, handing out and reclaiming memory, reading and writing disks, moving network packets. Linux is one such kernel, and it is specifically this program that the name refers to.",
         technical: "Linux is a monolithic kernel with loadable modules. It implements process scheduling, virtual memory, filesystems, networking stacks, and drivers. It is licensed under GPLv2-only.",
-        analogy: "If user programs are cars, the kernel is the road network and traffic law — you travel by calling well-known intersections (system calls).",
+        analogy: "If user programs are cars, the kernel is the road network and traffic law. You travel by calling well-known intersections (system calls).",
         example: {
           command: "uname -r",
           output: "6.8.0-40-generic",
@@ -105,7 +105,7 @@ const baseTopics: Topic[] = [
         id: "distro",
         title: "Distributions make a usable system",
         simple:
-          "A kernel on its own is not something you can use. A distribution is the work of assembling everything else into a system that installs and boots: which shell you get, which commands are present, how software is installed and updated, what starts at boot, and how long you will receive security fixes. Those choices are what make Ubuntu feel different from Fedora even though both run Linux. The support policy is the one people underestimate — it determines whether a machine you build today is still receiving patches in three years, which matters more than any technical difference.",
+          "A kernel on its own is not something you can use. A distribution is the work of assembling everything else into a system that installs and boots: which shell you get, which commands are present, how software is installed and updated, what starts at boot, and how long you will receive security fixes. Those choices are what make Ubuntu feel different from Fedora even though both run Linux. The support policy is the one people underestimate. It determines whether a machine you build today is still receiving patches in three years, which matters more than any technical difference.",
         technical: "Debian, Fedora, RHEL, Arch, SUSE, and others differ in release cadence, packaging (deb/rpm/pkg), init (almost all systemd on servers), and commercial support. The kernel can be similar while userland policies differ.",
         analogy: "The kernel is an engine. A distro is the whole car: gearbox, dashboard, dealer warranty.",
         example: {
@@ -141,9 +141,9 @@ const baseTopics: Topic[] = [
         simple:
           "In 1969, two engineers at Bell Labs built a small operating system called Unix. It was unusually good, and because the source code was shared with universities, people learned from it, modified it, and built their own versions. Those versions became a family: BSD came out of the University of California, Berkeley; AT&T sold its own line called System V; companies shipped their own branded ones, such as Sun's Solaris and IBM's AIX. In 1991 a student named Linus Torvalds wrote a new kernel that behaved like Unix but shared none of its code. That kernel is Linux.",
         technical:
-          "The split matters legally, not just historically. AT&T's Unix was licensed source, and derived systems inherited those licence terms — which is what the lawsuits of the early 1990s were about. Linux was written independently and released under the GPL, so it carried no AT&T claim. The UNIX trademark is now held by The Open Group, and a system may only be called UNIX if it is certified against the Single UNIX Specification, a paid process. macOS is certified. Linux distributions, almost without exception, are not — so the accurate term for Linux is Unix-like.",
+          "The split matters legally, not just historically. AT&T's Unix was licensed source, and derived systems inherited those licence terms, which is what the lawsuits of the early 1990s were about. Linux was written independently and released under the GPL, so it carried no AT&T claim. The UNIX trademark is now held by The Open Group, and a system may only be called UNIX if it is certified against the Single UNIX Specification, a paid process. macOS is certified. Linux distributions, almost without exception, are not, so the accurate term for Linux is Unix-like.",
         analogy:
-          "Unix is a language family. The old systems are languages that descend from a common parent and share vocabulary by inheritance. Linux is a language someone built deliberately to be mutually intelligible with the rest — same grammar, same words, no shared ancestry.",
+          "Unix is a language family. The old systems are languages that descend from a common parent and share vocabulary by inheritance. Linux is a language someone built deliberately to be mutually intelligible with the rest: same grammar, same words, no shared ancestry.",
         example: {
           command: "uname -s",
           output: "Linux",
@@ -152,7 +152,7 @@ const baseTopics: Topic[] = [
         },
         mistakes: [
           "Saying Linux is Unix in the trademark sense. It behaves like Unix but has never been certified as UNIX, and an interviewer may be checking whether you know the difference.",
-          "Thinking macOS is built on Linux. It is not — it descends from BSD, which is a separate branch of the same family.",
+          "Thinking macOS is built on Linux. It is not. It descends from BSD, which is a separate branch of the same family.",
         ],
         practices: [
           "Say Unix-like when you mean the behaviour, and UNIX only when you mean the certification.",
@@ -176,7 +176,7 @@ const baseTopics: Topic[] = [
         title: "POSIX: the agreement that keeps them compatible",
         takeaway: "POSIX is a document, not software. It says what a Unix-like system must provide, so programs can move between them.",
         simple:
-          "Once there were many versions of Unix, the same program would not build on all of them — each had drifted. So the IEEE wrote down a specification saying what any system calling itself Unix-like must provide: these commands must exist, the shell must behave this way, these functions must be available to C programs. That document is POSIX. It is not a piece of software you can install; it is a written agreement that system builders follow. When they do, code written for one system compiles and runs on the next.",
+          "Once there were many versions of Unix, the same program would not build on all of them, each had drifted. So the IEEE wrote down a specification saying what any system calling itself Unix-like must provide: these commands must exist, the shell must behave this way, these functions must be available to C programs. That document is POSIX. It is not a piece of software you can install; it is a written agreement that system builders follow. When they do, code written for one system compiles and runs on the next.",
         technical:
           "POSIX stands for Portable Operating System Interface, and the current revision is POSIX.1-2017. It specifies the C API, the shell command language, and a set of required utilities with their mandatory options. Linux follows it very closely but has never been through certification, so the right phrase is POSIX-compatible rather than POSIX-certified. The practical consequence shows up in manuals: when a page marks an option as a GNU extension or notes that behaviour is unspecified by POSIX, it is telling you that option is not guaranteed anywhere else.",
         analogy:
@@ -188,7 +188,7 @@ const baseTopics: Topic[] = [
             "Sections ending in p are the POSIX pages, documenting what the standard guarantees. Compare it with man 1 printf, the GNU version on your machine, which has extra options. Anything in the second page but not the first may be missing elsewhere.",
         },
         mistakes: [
-          "Treating POSIX as a program or a package. There is nothing to install — it is a specification document.",
+          "Treating POSIX as a program or a package. There is nothing to install. It is a specification document.",
           "Assuming that because a flag works on your machine it is portable. Your machine is almost certainly running the GNU versions, which are the most generous.",
         ],
         practices: [
@@ -213,9 +213,9 @@ const baseTopics: Topic[] = [
         title: "Why the same command behaves differently",
         takeaway: "Most Linux commands are the GNU versions; macOS ships the BSD ones. Same names, different options.",
         simple:
-          "The commands you type are not part of the kernel — they are ordinary programs, and more than one group has written them. Linux systems almost always ship the GNU versions. Macs and BSD systems ship the BSD versions. They have the same names and do the same jobs, but they accept different options. This is why a command copied from a tutorial works on your laptop and fails on a colleague's Mac, with an error that looks like the command is missing when it is simply a different edition of it.",
+          "The commands you type are not part of the kernel. They are ordinary programs, and more than one group has written them. Linux systems almost always ship the GNU versions. Macs and BSD systems ship the BSD versions. They have the same names and do the same jobs, but they accept different options. This is why a command copied from a tutorial works on your laptop and fails on a colleague's Mac, with an error that looks like the command is missing when it is simply a different edition of it.",
         technical:
-          "The usual casualties are sed -i, which takes a mandatory suffix argument on BSD and an optional one on GNU; date, where GNU uses -d and BSD uses -v with different syntax entirely; readlink -f, missing on older macOS; and the long-form double-dash options, which GNU provides broadly and BSD largely does not. Installing GNU coreutils on a Mac through Homebrew gives you both, with the GNU ones prefixed by g — gsed, gdate — unless you put the gnubin directory on your PATH.",
+          "The usual casualties are sed -i, which takes a mandatory suffix argument on BSD and an optional one on GNU; date, where GNU uses -d and BSD uses -v with different syntax entirely; readlink -f, missing on older macOS; and the long-form double-dash options, which GNU provides broadly and BSD largely does not. Installing GNU coreutils on a Mac through Homebrew gives you both, with the GNU ones prefixed by g (gsed, gdate) unless you put the gnubin directory on your PATH.",
         analogy:
           "Two manufacturers both make a device called a drill. Both drill holes. The bits are not interchangeable, and the manual from one will not help you operate the other.",
         example: {
@@ -235,12 +235,12 @@ const baseTopics: Topic[] = [
         exercise: {
           prompt: "Run ls --version. Then look up what the equivalent would print on a BSD system.",
           solution:
-            "GNU ls prints a version banner. BSD ls treats --version as an unknown option, prints a usage error, and exits non-zero — it does not have a version flag at all.",
+            "GNU ls prints a version banner. BSD ls treats --version as an unknown option, prints a usage error, and exits non-zero. It does not have a version flag at all.",
         },
         interview: {
           question: "A script works on your Linux box and fails on a Mac. Where do you look first?",
           answer:
-            "At which implementation of the tools is being used. Linux ships GNU coreutils, macOS ships the BSD ones, and they differ in option syntax — sed -i and date are the usual offenders. I would check with --version, then either rewrite to the portable subset or install the GNU tools on the Mac.",
+            "At which implementation of the tools is being used. Linux ships GNU coreutils, macOS ships the BSD ones, and they differ in option syntax: sed -i and date are the usual offenders. I would check with --version, then either rewrite to the portable subset or install the GNU tools on the Mac.",
         },
         related: ["kernel-and-gnu", "bash-scripting"],
         whereUsed: ["Any build script, Makefile or CI job that is expected to run on both Linux runners and macOS runners."],
@@ -262,7 +262,7 @@ const baseTopics: Topic[] = [
         id: "families",
         title: "Major families",
         simple:
-          "There are hundreds of distributions and only a handful of families, and everything inside a family works much the same way. The Debian family — Ubuntu, Mint, Raspberry Pi OS — installs software from .deb packages using apt. The Red Hat family — Fedora, RHEL, Rocky, Alma — uses .rpm packages and dnf. Arch uses pacman and ships changes continuously rather than in numbered releases. SUSE uses rpm packages like Red Hat but drives them with zypper. Learning one member of a family gets you most of the way with the rest, which is why the family matters far more than the individual name.",
+          "There are hundreds of distributions and only a handful of families, and everything inside a family works much the same way. The Debian family (Ubuntu, Mint, Raspberry Pi OS) installs software from .deb packages using apt. The Red Hat family (Fedora, RHEL, Rocky, Alma) uses .rpm packages and dnf. Arch uses pacman and ships changes continuously rather than in numbered releases. SUSE uses rpm packages like Red Hat but drives them with zypper. Learning one member of a family gets you most of the way with the rest, which is why the family matters far more than the individual name.",
         technical: "Enterprise distros (RHEL, Ubuntu LTS, SLES) promise long support. Fedora and Debian Testing move faster. Immutable/ostree systems change how you think about packages.",
         analogy: "Same engine (Linux), different dealerships and service manuals.",
         example: {
@@ -296,11 +296,11 @@ const baseTopics: Topic[] = [
         title: "What GNU is, and why people write GNU/Linux",
         takeaway: "GNU built the programs; Linux is the kernel. Neither was usable without the other.",
         simple:
-          "In 1983 Richard Stallman announced a project to build a complete Unix-like system that anybody would be free to use, read, change and share. He called it GNU. Over the following years the project produced an enormous amount of software: the bash shell, the C compiler, the text utilities you use constantly — ls, cp, grep, cat. What it never finished was the kernel. Meanwhile Linus Torvalds had written a working kernel and nothing to run on it. The two halves fitted together, and the combination is what everybody now calls Linux. Because most of the programs came from GNU, some people insist the honest name is GNU/Linux.",
+          "In 1983 Richard Stallman announced a project to build a complete Unix-like system that anybody would be free to use, read, change and share. He called it GNU. Over the following years the project produced an enormous amount of software: the bash shell, the C compiler, the text utilities you use constantly, ls, cp, grep, cat. What it never finished was the kernel. Meanwhile Linus Torvalds had written a working kernel and nothing to run on it. The two halves fitted together, and the combination is what everybody now calls Linux. Because most of the programs came from GNU, some people insist the honest name is GNU/Linux.",
         technical:
           "The naming argument is a real disagreement, not pedantry, and knowing it is worth one sentence in an interview. The Free Software Foundation, which runs the GNU project, argues that the userland is the larger part of the work and should be named. Most of the industry says Linux for the whole system and moves on. The useful part for you is the technical claim underneath: userland and kernel are genuinely separable. Alpine Linux replaces GNU coreutils with BusyBox and glibc with musl. Android replaces almost all of it. All three are the Linux kernel with completely different userlands, and a program built for one may not run on another.",
         analogy:
-          "One company built the engine, another built the entire rest of the car — the seats, the steering wheel, every control you touch. Arguing about whose name goes on the badge is reasonable. Driving it requires both.",
+          "One company built the engine, another built the entire rest of the car. The seats, the steering wheel, every control you touch. Arguing about whose name goes on the badge is reasonable. Driving it requires both.",
         example: {
           command: "ls --version | head -n 1",
           output: "ls (GNU coreutils) 9.4",
@@ -318,12 +318,12 @@ const baseTopics: Topic[] = [
         exercise: {
           prompt: "Run ls --version and bash --version. Then run the same thing inside an Alpine container if you have Docker available.",
           solution:
-            "On a mainstream distribution both report GNU. Alpine reports BusyBox for ls and may not have bash at all, only the smaller ash shell — which is why scripts beginning #!/bin/bash fail there.",
+            "On a mainstream distribution both report GNU. Alpine reports BusyBox for ls and may not have bash at all, only the smaller ash shell, which is why scripts beginning #!/bin/bash fail there.",
         },
         interview: {
           question: "What does GNU/Linux refer to?",
           answer:
-            "A system made of the GNU userland — the shell, compiler and core utilities — running on the Linux kernel. The name exists because the two came from separate projects and were combined. It is a meaningful distinction, because systems like Android and Alpine use the Linux kernel with a non-GNU userland.",
+            "A system made of the GNU userland (the shell, compiler and core utilities) running on the Linux kernel. The name exists because the two came from separate projects and were combined. It is a meaningful distinction, because systems like Android and Alpine use the Linux kernel with a non-GNU userland.",
         },
         related: ["linux-vs-unix", "what-is-linux"],
         whereUsed: ["Choosing a Docker base image, and debugging why a binary built on one distribution will not start on another."],
@@ -331,9 +331,9 @@ const baseTopics: Topic[] = [
       concept({
         id: "free-software",
         title: "What open source actually gives you",
-        takeaway: "Free means freedom to use, read, change and share — not price. Most of it is also sold commercially.",
+        takeaway: "Free means freedom to use, read, change and share, not price. Most of it is also sold commercially.",
         simple:
-          "Free software does not mean software that costs nothing. It means software you are allowed to do four things with: run it for any purpose, read how it works, change it, and pass copies on. The price is a separate question — Red Hat sells Linux for a great deal of money, entirely legitimately. The confusion comes from English, where free means both at no cost and unrestricted. Some people say open source instead, partly to avoid exactly that ambiguity.",
+          "Free software does not mean software that costs nothing. It means software you are allowed to do four things with: run it for any purpose, read how it works, change it, and pass copies on. The price is a separate question: Red Hat sells Linux for a great deal of money, entirely legitimately. The confusion comes from English, where free means both at no cost and unrestricted. Some people say open source instead, partly to avoid exactly that ambiguity.",
         technical:
           "Open source and free software describe nearly the same set of licences with different emphasis: the Free Software Foundation frames it as a matter of user rights, the Open Source Initiative frames it as a development method producing better software. In practice the licence list overlaps almost entirely, and the combined abbreviation FOSS is common. What matters operationally is that the source for everything on a stock Linux system is obtainable, which means you can read the code when a tool misbehaves rather than guessing at it, and you can patch and rebuild without asking anyone.",
         analogy:
@@ -350,7 +350,7 @@ const baseTopics: Topic[] = [
         ],
         practices: [
           "Read the LICENSE file before bundling someone else's binary or library into something you distribute.",
-          "When a tool behaves in a way the manual does not explain, remember the source is available — that is often faster than guessing.",
+          "When a tool behaves in a way the manual does not explain, remember the source is available: that is often faster than guessing.",
         ],
         exercise: {
           prompt: "Find the licence of a package installed on your system, for example with dpkg -s bash or rpm -qi bash.",
@@ -360,7 +360,7 @@ const baseTopics: Topic[] = [
         interview: {
           question: "Does open source mean the software is free of charge?",
           answer:
-            "No. It means you can run, read, modify and redistribute it. Price is separate — commercial distributions charge for support and certification. The word free refers to freedom, which is why many people prefer the term open source, or say free as in speech rather than free as in beer.",
+            "No. It means you can run, read, modify and redistribute it. Price is separate: commercial distributions charge for support and certification. The word free refers to freedom, which is why many people prefer the term open source, or say free as in speech rather than free as in beer.",
         },
         related: ["package-managers"],
         whereUsed: ["Any time your employer asks whether a library may be used in a shipped product."],
@@ -370,7 +370,7 @@ const baseTopics: Topic[] = [
         title: "GPL and BSD: the clause that split the industry",
         takeaway: "GPL requires you to pass on the same freedoms. BSD-style licences do not. That difference decided who built what.",
         simple:
-          "There are two broad kinds of open source licence. The GPL, which the Linux kernel uses, says: do what you like, but if you distribute a modified version, you must release your changes under the same terms. The BSD and MIT licences say: do what you like, just credit us — you may take this into a closed, commercial product and never publish anything back. Both are genuinely open source. They simply disagree about whether the freedom should be compulsory for the next person.",
+          "There are two broad kinds of open source licence. The GPL, which the Linux kernel uses, says: do what you like, but if you distribute a modified version, you must release your changes under the same terms. The BSD and MIT licences say: do what you like, just credit us. You may take this into a closed, commercial product and never publish anything back. Both are genuinely open source. They simply disagree about whether the freedom should be compulsory for the next person.",
         technical:
           "This single clause explains a surprising amount of computing history. Apple built macOS on BSD-derived code precisely because the licence allowed a closed product; it could not have done the same with the Linux kernel without publishing its changes. Router and phone manufacturers that ship Linux must publish their kernel modifications, which is why you can often find the source for your home router. The requirement is called copyleft, a deliberate inversion of copyright. Note the boundary: the GPL triggers on distribution, not on use, so running a modified kernel on your own servers obliges you to publish nothing.",
         analogy:
@@ -387,7 +387,7 @@ const baseTopics: Topic[] = [
         ],
         practices: [
           "Check the licence of a dependency before it is embedded in something you ship, not after.",
-          "If you modify the kernel or a GPL tool and ship a device containing it, plan to publish those changes — it is a condition, not a courtesy.",
+          "If you modify the kernel or a GPL tool and ship a device containing it, plan to publish those changes. It is a condition, not a courtesy.",
         ],
         exercise: {
           prompt: "Look up the licence of the Linux kernel and of FreeBSD. Write one sentence on what a company shipping a closed product could do with each.",
@@ -427,7 +427,7 @@ const baseTopics: Topic[] = [
           output: "READ(2)  Linux Programmer's Manual",
           explanation: "Section 2 is system calls. Section 3 is library functions. read(2) is the kernel interface; fread(3) is libc.",
         },
-        mistakes: ["Thinking the shell is the kernel.", "Thinking sudo runs your process in kernel space — it is still user space, with uid 0."],
+        mistakes: ["Thinking the shell is the kernel.", "Thinking sudo runs your process in kernel space. It is still user space, with uid 0."],
         practices: ["When something fails with EPERM, ask which syscall and which credential.", "Use strace to see syscalls when debugging mysterious failures."],
         exercise: { prompt: "Open man 2 intro if available, or man syscalls. List three syscalls used when running cat file.", solution: "openat/open, read, write, close are typical; execve for starting cat." },
         interview: { question: "Does root run in kernel space?", answer: "No. Root is uid 0 in user space with permission to perform privileged syscalls. Kernel space is a CPU privilege level, not a user id." },
@@ -514,7 +514,7 @@ const baseTopics: Topic[] = [
         id: "mansec",
         title: "Manual sections",
         simple:
-          "The manual is divided into numbered sections, because the same name can mean several different things. Section 1 holds commands you type. Section 2 holds the kernel's system calls. Section 5 describes file formats. Section 8 holds administrative tools. So there is a page for the passwd command and a separate page for the passwd file, both legitimately called passwd, and asking for the wrong one is a routine source of confusion. Giving the section number picks the one you meant, and the number shown in parentheses after a name — printf(3) — is how documentation tells you which it is referring to.",
+          "The manual is divided into numbered sections, because the same name can mean several different things. Section 1 holds commands you type. Section 2 holds the kernel's system calls. Section 5 describes file formats. Section 8 holds administrative tools. So there is a page for the passwd command and a separate page for the passwd file, both legitimately called passwd, and asking for the wrong one is a routine source of confusion. Giving the section number picks the one you meant, and the number shown in parentheses after a name, printf(3), is how documentation tells you which it is referring to.",
         technical: "1 user commands, 2 syscalls, 3 library, 4 devices, 5 file formats, 6 games, 7 overview/misc, 8 admin commands.",
         analogy: "A library with numbered wings. Same title, different wing.",
         example: {
@@ -545,7 +545,7 @@ const baseTopics: Topic[] = [
         id: "tty",
         title: "Terminal vs shell",
         simple:
-          "Two separate programs are involved when you type a command, and keeping them distinct removes a lot of confusion. The terminal is the window: it draws text, captures your keystrokes, and knows nothing about Linux commands at all. The shell is a program running inside it that reads what you typed, works out which command you meant, runs it, and prints the result. They communicate through a channel the kernel provides. This separation is why you can swap either one — a different terminal application, or a different shell — without the other noticing, and why an SSH session behaves the same as a local window.",
+          "Two separate programs are involved when you type a command, and keeping them distinct removes a lot of confusion. The terminal is the window: it draws text, captures your keystrokes, and knows nothing about Linux commands at all. The shell is a program running inside it that reads what you typed, works out which command you meant, runs it, and prints the result. They communicate through a channel the kernel provides. This separation is why you can swap either one (a different terminal application, or a different shell) without the other noticing, and why an SSH session behaves the same as a local window.",
         technical: "Linux exposes terminals as tty/pts devices. SSH allocates a pty. The shell's stdin is that pty. Programs like vim take over the tty for raw input.",
         analogy: "The terminal is the telephone. The shell is the person on the line. Programs you launch are specialists the person calls.",
         example: {
@@ -553,7 +553,7 @@ const baseTopics: Topic[] = [
           output: "PID  TT       CMD\n1234 pts/0    bash",
           explanation: "pts/0 is your pseudoterminal. Background daemons often show '?' because they have no controlling terminal.",
         },
-        mistakes: ["Calling Bash 'the terminal'.", "Assuming GUI is required to have a shell — SSH is enough."],
+        mistakes: ["Calling Bash 'the terminal'.", "Assuming GUI is required to have a shell. SSH is enough."],
         practices: ["Learn one terminal multiplexer later (tmux) for remote work.", "Respect Ctrl-C (SIGINT) vs Ctrl-Z (SIGTSTP) vs Ctrl-D (EOF)."],
         exercise: { prompt: "Run tty and echo $SHELL. What do they tell you?", solution: "tty prints the device; SHELL is your login shell path, which may differ from the currently running shell." },
         interview: { question: "What is a pty?", answer: "A pseudoterminal pair used by terminal emulators and SSH so programs think they are talking to a real serial terminal." },
@@ -576,7 +576,7 @@ const baseTopics: Topic[] = [
         id: "argv",
         title: "Commands, options, arguments",
         simple:
-          "Everything you type on a command line is split into words and handed to the program as a list. The first word names the program; the rest are its arguments. By convention, words beginning with a dash are options that change behaviour, and the remaining words are what the command should act on — usually files. The program receives them as plain text and decides for itself what they mean, which has an important consequence: the shell has already finished its work by then. Any pattern or variable in what you typed was expanded before the program saw anything, so it never knows you typed a wildcard.",
+          "Everything you type on a command line is split into words and handed to the program as a list. The first word names the program; the rest are its arguments. By convention, words beginning with a dash are options that change behaviour, and the remaining words are what the command should act on, usually files. The program receives them as plain text and decides for itself what they mean, which has an important consequence: the shell has already finished its work by then. Any pattern or variable in what you typed was expanded before the program saw anything, so it never knows you typed a wildcard.",
         technical: "The kernel receives an argv array. GNU tools accept short -a and long --all. POSIX often specifies only short options. End of options can be marked with --.",
         analogy: "A restaurant order: dish (command), modifiers (options), table number (arguments).",
         example: {
@@ -608,7 +608,7 @@ const baseTopics: Topic[] = [
         title: "PATH lookup",
         simple:
           "When you type a command name, the shell has to find a program with that name somewhere on the disk. It searches a list of directories held in PATH, in order, and runs the first match it finds. This explains several everyday things. A program can be installed and still report 'command not found', because its directory is not on the list. Two versions of the same tool can both exist, and which one runs depends entirely on the order. And typing a name containing a slash skips the search completely, which is why running something in the current directory requires ./ in front of it.",
-        technical: "PATH is colon-separated. An empty PATH component means the current directory on some Unixes — dangerous. hashed locations can stale after installs; hash -r in Bash.",
+        technical: "PATH is colon-separated. An empty PATH component means the current directory on some Unixes: dangerous. hashed locations can stale after installs; hash -r in Bash.",
         analogy: "PATH is a list of workshops. The shell walks the list until it finds a tool with the right name.",
         example: {
           command: "echo \"$PATH\"",
@@ -638,7 +638,7 @@ const baseTopics: Topic[] = [
         id: "quotes",
         title: "Single vs double quotes",
         simple:
-          "The shell rewrites your command before running it — expanding variables, replacing patterns with filenames, splitting words apart. Quoting is how you control how much of that happens. Single quotes stop all of it: what is inside is passed through exactly as typed. Double quotes stop the pattern matching and word splitting but still substitute variables and command output, which is almost always the behaviour you want. A backslash protects just the next character. Getting this wrong is the most common source of shell bugs, because unquoted text behaves correctly right up until a value contains a space or a special character.",
+          "The shell rewrites your command before running it: expanding variables, replacing patterns with filenames, splitting words apart. Quoting is how you control how much of that happens. Single quotes stop all of it: what is inside is passed through exactly as typed. Double quotes stop the pattern matching and word splitting but still substitute variables and command output, which is almost always the behaviour you want. A backslash protects just the next character. Getting this wrong is the most common source of shell bugs, because unquoted text behaves correctly right up until a value contains a space or a special character.",
         technical: "Word splitting and globbing happen after expansion unless the result is quoted. set -f disables globbing. IFS controls splitting.",
         analogy: "Quotes are packaging. Unquoted $files is an opened box whose contents spill on the floor (split and glob).",
         example: {
@@ -669,7 +669,7 @@ const baseTopics: Topic[] = [
         id: "inode",
         title: "The inode",
         simple:
-          "A file is two separate things, and separating them explains a lot of otherwise strange behaviour. The inode is the record holding everything about the file except its name: its size, owner, permissions, timestamps, and the locations of its data on disk. The name lives in a directory and is simply a pointer to an inode. Because the name and the file are distinct, one file can have several names, renaming is instantaneous regardless of file size, and deleting a name does not necessarily delete anything — the data survives until the last name, and the last program using it, is gone.",
+          "A file is two separate things, and separating them explains a lot of otherwise strange behaviour. The inode is the record holding everything about the file except its name: its size, owner, permissions, timestamps, and the locations of its data on disk. The name lives in a directory and is simply a pointer to an inode. Because the name and the file are distinct, one file can have several names, renaming is instantaneous regardless of file size, and deleting a name does not necessarily delete anything. The data survives until the last name, and the last program using it, is gone.",
         technical: "stat shows inode number, link count, mode, ownership, size, timestamps. When link count hits 0 and no process has the file open, data can be freed. Directories are files too.",
         analogy: "The inode is a library book. The directory is the card catalog. Two cards can point at the same book (hard links).",
         example: {
@@ -700,7 +700,7 @@ const baseTopics: Topic[] = [
         id: "mount",
         title: "Attaching a filesystem",
         simple:
-          "Mounting attaches a filesystem to a directory, so that its contents appear at that point in the tree. Before mounting, the directory is an ordinary empty folder; afterwards, looking inside it shows what is on the device. One detail surprises people: anything that was already in that directory does not get deleted, it becomes invisible, hidden underneath the mounted filesystem until it is unmounted again. This occasionally explains a disk that is mysteriously full — files were written into a directory while nothing was mounted there, and are now hidden beneath the filesystem that was mounted later.",
+          "Mounting attaches a filesystem to a directory, so that its contents appear at that point in the tree. Before mounting, the directory is an ordinary empty folder; afterwards, looking inside it shows what is on the device. One detail surprises people: anything that was already in that directory does not get deleted, it becomes invisible, hidden underneath the mounted filesystem until it is unmounted again. This occasionally explains a disk that is mysteriously full: files were written into a directory while nothing was mounted there, and are now hidden beneath the filesystem that was mounted later.",
         technical: "The kernel VFS multiplexes filesystems. Bind mounts remount a tree elsewhere. findmnt shows the mount table. fstab describes persistent mounts.",
         analogy: "Hanging a new room onto a doorway. The doorway still has the same name in the hallway.",
         example: {
@@ -762,7 +762,7 @@ const baseTopics: Topic[] = [
         id: "uid",
         title: "UID, GID, passwd, shadow",
         simple:
-          "The system identifies users by number, not by name. The names exist for your benefit and are looked up when needed. Account details live in /etc/passwd, which is readable by everyone because many programs need to turn a number back into a name. Passwords are not there — that file was world-readable for too long and the hashes were being cracked — so they live in /etc/shadow, which only root can read. Groups work the same way and let one permission rule cover many people. On a machine joined to a company directory, most real accounts are in neither file.",
+          "The system identifies users by number, not by name. The names exist for your benefit and are looked up when needed. Account details live in /etc/passwd, which is readable by everyone because many programs need to turn a number back into a name. Passwords are not there (that file was world-readable for too long and the hashes were being cracked) so they live in /etc/shadow, which only root can read. Groups work the same way and let one permission rule cover many people. On a machine joined to a company directory, most real accounts are in neither file.",
         technical: "passwd fields: name, x, UID, GID, GECOS, home, shell. NSS can pull users from LDAP/SSSD. Root is UID 0 regardless of name.",
         analogy: "Your employee badge number (UID) matters more than the printed name. Two names with one UID are the same principal.",
         example: {
@@ -770,7 +770,7 @@ const baseTopics: Topic[] = [
           output: "student:x:1000:1000:Student:/home/student:/bin/bash",
           explanation: "getent uses NSS, so it works for local and networked users.",
         },
-        mistakes: ["Editing passwd/shadow without vipw.", "Assuming username 'root' is required — UID 0 is."],
+        mistakes: ["Editing passwd/shadow without vipw.", "Assuming username 'root' is required, UID 0 is."],
         practices: ["Use getent, not grep /etc/passwd, in scripts.", "visudo for sudoers."],
         exercise: { prompt: "Run id. Identify uid, gid, and groups.", solution: "id prints uid= n(name) gid= n(name) groups=..." },
         interview: { question: "Why is /etc/shadow not world-readable?", answer: "It contains password hashes. Even slow hashes should not be public; offline cracking becomes possible." },
@@ -794,7 +794,7 @@ const baseTopics: Topic[] = [
         id: "rwx",
         title: "Reading a mode string",
         simple:
-          "The permission string at the start of a long listing is four pieces read left to right. The first character says what kind of thing it is — a dash for an ordinary file, d for a directory, l for a symbolic link. The remaining nine are three groups of three: what the owner may do, what members of the file's group may do, and what everyone else may do. Within each group the letters always appear in the same order, read, write and execute, with a dash where the permission is absent. So rwxr-xr-- is a file its owner may read, write and run, the group may read and run, and others may only read.",
+          "The permission string at the start of a long listing is four pieces read left to right. The first character says what kind of thing it is. A dash for an ordinary file, d for a directory, l for a symbolic link. The remaining nine are three groups of three: what the owner may do, what members of the file's group may do, and what everyone else may do. Within each group the letters always appear in the same order, read, write and execute, with a dash where the permission is absent. So rwxr-xr-- is a file its owner may read, write and run, the group may read and run, and others may only read.",
         technical: "Directories use x as 'enter/search'. Without x on a directory, you cannot resolve names inside even if you have r. Numeric 755 is 111 101 101.",
         analogy: "Three locks on a door: owner key, team key, public key. Execute on a directory is permission to walk through.",
         example: {
@@ -825,7 +825,7 @@ const baseTopics: Topic[] = [
         id: "special",
         title: "Special bits",
         simple:
-          "Three permission bits sit outside the ordinary read, write and execute scheme, and each solves a specific problem. Setuid on a program makes it run as the file's owner rather than as you, which is how changing your own password can write to a file only root may touch. Setgid on a directory makes new files inside it inherit that directory's group, which is what makes shared project folders work. The sticky bit on a directory means you may only delete your own files there, however open the directory is — it is the reason /tmp can be writable by everyone without users deleting each other's work.",
+          "Three permission bits sit outside the ordinary read, write and execute scheme, and each solves a specific problem. Setuid on a program makes it run as the file's owner rather than as you, which is how changing your own password can write to a file only root may touch. Setgid on a directory makes new files inside it inherit that directory's group, which is what makes shared project folders work. The sticky bit on a directory means you may only delete your own files there, however open the directory is. It is the reason /tmp can be writable by everyone without users deleting each other's work.",
         technical: "Modes 4xxx setuid, 2xxx setgid, 1xxx sticky. Linux ignores setuid on scripts for security. Capabilities can replace some setuid binaries.",
         analogy: "setuid is a sealed company stamp: the program can sign as the owner. Sticky /tmp is a shared fridge where you can only throw out your own lunch.",
         example: {
@@ -835,7 +835,7 @@ const baseTopics: Topic[] = [
         },
         mistakes: ["Copying setuid binaries.", "chmod without preserving special bits accidentally."],
         practices: ["Prefer capabilities or sudo over custom setuid.", "setgid directories for collaborative trees."],
-        exercise: { prompt: "Explain ls -l showing rws vs rwS.", solution: "s means setuid/setgid and execute are both on. S means special bit without execute — unusual and often a mistake." },
+        exercise: { prompt: "Explain ls -l showing rws vs rwS.", solution: "s means setuid/setgid and execute are both on. S means special bit without execute: unusual and often a mistake." },
         interview: { question: "What does the t bit on /tmp do?", answer: "The sticky bit on a directory prevents users from deleting or renaming files they do not own, even if the directory is world-writable." },
         related: ["linux-security"],
       }),
@@ -856,7 +856,7 @@ const baseTopics: Topic[] = [
         id: "pcb",
         title: "PID, PPID, fork, exec",
         simple:
-          "Running a command is two operations rather than one. The shell first makes a copy of itself — a new process, identical to its parent, with the same open files and the same environment. That copy then replaces its own contents with the program you asked for, keeping the same process number. The parent waits for it to finish before showing you another prompt. This two-step design is why a program inherits the environment of the shell that started it, and why nothing a program does to its own directory or variables can reach back and affect the shell you are typing into.",
+          "Running a command is two operations rather than one. The shell first makes a copy of itself. A new process, identical to its parent, with the same open files and the same environment. That copy then replaces its own contents with the program you asked for, keeping the same process number. The parent waits for it to finish before showing you another prompt. This two-step design is why a program inherits the environment of the shell that started it, and why nothing a program does to its own directory or variables can reach back and affect the shell you are typing into.",
         technical: "fork duplicates the process (copy-on-write). execve replaces the memory image. PID is allocated by the kernel. PPID is the parent. PID 1 is init/systemd.",
         analogy: "A restaurant photocopies a waiter (fork) then the copy puts on a chef hat (exec) and starts a new job.",
         example: {
@@ -864,7 +864,7 @@ const baseTopics: Topic[] = [
           output: "PID  PPID CMD\n2211 1    bash",
           explanation: "Your shell's parent is often PID 1 or a terminal multiplexer.",
         },
-        mistakes: ["Thinking PID uniquely identifies a process forever — PIDs wrap.", "Confusing threads and processes (tasks in Linux are related)."],
+        mistakes: ["Thinking PID uniquely identifies a process forever, PIDs wrap.", "Confusing threads and processes (tasks in Linux are related)."],
         practices: ["Use pgrep for names, systemctl for services.", "Do not parse ps in production scripts."],
         exercise: { prompt: "Run sleep 30 & then ps -o pid,ppid,cmd. Who is the parent of sleep?", solution: "The shell that launched it, unless job control moved things; typically your bash PID." },
         interview: { question: "What does exec not change?", answer: "PID, most file descriptors (unless marked CLOEXEC), and many process attributes remain; memory and the program image are replaced." },
@@ -888,9 +888,9 @@ const baseTopics: Topic[] = [
         id: "sig",
         title: "Signals you must know",
         simple:
-          "Signals are short messages the kernel delivers to a running process, and the differences between them matter. The interrupt sent by Ctrl-C asks the program to stop, and a well-written one may clean up first or even decline. The terminate signal is the polite request used by shutdown and service management, giving the program a chance to finish writing and close its files. The kill signal cannot be received, caught or ignored at all — the kernel simply removes the process, with nothing flushed and nothing tidied. The hangup signal dates from terminals physically disconnecting and still fires when an SSH session drops.",
+          "Signals are short messages the kernel delivers to a running process, and the differences between them matter. The interrupt sent by Ctrl-C asks the program to stop, and a well-written one may clean up first or even decline. The terminate signal is the polite request used by shutdown and service management, giving the program a chance to finish writing and close its files. The kill signal cannot be received, caught or ignored at all. The kernel simply removes the process, with nothing flushed and nothing tidied. The hangup signal dates from terminals physically disconnecting and still fires when an SSH session drops.",
         technical: "Signals can be default, ignored, or handled. SIGKILL and SIGSTOP cannot be caught. kill -l lists names. Process groups and sessions matter for job control.",
-        analogy: "Email vs eviction: TERM is a polite email. KILL is the building demolished with you inside — no cleanup.",
+        analogy: "Email vs eviction: TERM is a polite email. KILL is the building demolished with you inside. No cleanup.",
         example: {
           command: "kill -l",
           output: "1) SIGHUP 2) SIGINT 3) SIGQUIT ... 9) SIGKILL 15) SIGTERM",
@@ -919,7 +919,7 @@ const baseTopics: Topic[] = [
         id: "zomb",
         title: "Zombies and orphans",
         simple:
-          "Two states sound alarming and mean different things. A zombie is a process that has already finished: it holds nothing but its exit code, waiting for its parent to collect it, using no memory and no processor time. It persists only because the parent has not asked how the child ended. An orphan is the opposite — still running, but its parent has exited, so it is adopted by process 1, which will collect it properly when it finishes. Neither is a problem in itself. A growing list of zombies points at one parent process that never collects its children, and that parent is what needs attention.",
+          "Two states sound alarming and mean different things. A zombie is a process that has already finished: it holds nothing but its exit code, waiting for its parent to collect it, using no memory and no processor time. It persists only because the parent has not asked how the child ended. An orphan is the opposite: still running, but its parent has exited, so it is adopted by process 1, which will collect it properly when it finishes. Neither is a problem in itself. A growing list of zombies points at one parent process that never collects its children, and that parent is what needs attention.",
         technical: "After exit, the process becomes a Z state until waitpid. Leaking zombies means a parent is not reaping. systemd as PID 1 reaps orphans.",
         analogy: "A zombie is a closed ticket still on the parent's desk. An orphan is a living worker reassigned to the site manager.",
         example: {
@@ -927,7 +927,7 @@ const baseTopics: Topic[] = [
           output: "(often empty)",
           explanation: "STAT Z are zombies. A few brief zombies are normal; piles indicate a bug.",
         },
-        mistakes: ["Trying to kill a zombie with SIGKILL — it is already dead; fix or kill the parent.", "Nice affecting disk I/O."],
+        mistakes: ["Trying to kill a zombie with SIGKILL. It is already dead; fix or kill the parent.", "Nice affecting disk I/O."],
         practices: ["pgrep -a name before pkill.", "top then sort by CPU or memory with intent."],
         exercise: { prompt: "Run ps -eo pid,stat,cmd --sort=pid | head. Identify STAT codes R, S, D.", solution: "R running, S interruptible sleep, D uninterruptible wait (often disk)." },
         interview: { question: "How do you get rid of zombies?", answer: "Have the parent wait() or terminate the parent so init reaps them. You cannot wait() from another process." },
@@ -950,7 +950,7 @@ const baseTopics: Topic[] = [
         id: "stack",
         title: "Addresses and ports",
         simple:
-          "Reaching a program over a network takes two pieces of information, and separating them clarifies most networking. The address identifies a machine, or more precisely one of its network interfaces — it gets your traffic to the right computer. The port identifies which program on that machine should receive it, because one machine runs many services at once. Certain port numbers are conventions rather than rules: web traffic on 443, SSH on 22. Nothing enforces this, and a service can listen anywhere, which is why specifying a non-standard port is routine and why scanning for open ports reveals what a machine is running.",
+          "Reaching a program over a network takes two pieces of information, and separating them clarifies most networking. The address identifies a machine, or more precisely one of its network interfaces. It gets your traffic to the right computer. The port identifies which program on that machine should receive it, because one machine runs many services at once. Certain port numbers are conventions rather than rules: web traffic on 443, SSH on 22. Nothing enforces this, and a service can listen anywhere, which is why specifying a non-standard port is routine and why scanning for open ports reveals what a machine is running.",
         technical: "IPv4 is 32-bit; IPv6 is 128-bit. Sockets are (protocol, local IP, local port, remote IP, remote port) for TCP. Listening sockets omit a connected peer. localhost is 127.0.0.1 / ::1 on the loopback interface.",
         analogy: "IP is the street address. Port is the apartment number. TCP is a phone call; UDP is a postcard.",
         example: {
@@ -961,7 +961,7 @@ const baseTopics: Topic[] = [
         mistakes: ["Assuming ping success means the app port is open.", "Binding 0.0.0.0 accidentally exposing a debug server."],
         practices: ["ss -tulpn as first port check.", "Prefer firewall allowlists."],
         exercise: { prompt: "Explain 127.0.0.1 vs 0.0.0.0 as listen addresses.", solution: "127.0.0.1 only local clients. 0.0.0.0 all IPv4 interfaces." },
-        interview: { question: "TCP vs UDP?", answer: "TCP is reliable, ordered, connection-oriented with handshake and congestion control. UDP is unordered datagrams without built-in reliability — used for DNS, HTTP/3/QUIC (which adds reliability in user space), media." },
+        interview: { question: "TCP vs UDP?", answer: "TCP is reliable, ordered, connection-oriented with handshake and congestion control. UDP is unordered datagrams without built-in reliability: used for DNS, HTTP/3/QUIC (which adds reliability in user space), media." },
         related: ["name-resolution", "tcp-and-sockets"],
       }),
     ],
@@ -982,7 +982,7 @@ const baseTopics: Topic[] = [
         title: "Name resolution on Linux",
         simple:
           "Turning a name into an address is not a single lookup. A program asks the system, and the system works through a configured list of sources in order. It normally checks the local hosts file first, so an entry there overrides everything with no query ever leaving the machine. Only then does it ask a DNS server, which may itself be a local service that caches answers before forwarding them. Each stage can cache, and that is why a changed record can take effect on one machine and not another, and why the diagnostic tools that query DNS directly can disagree with what your applications actually see.",
-        technical: "getent hosts name uses NSS. dig @server bypasses NSS and queries a nameserver directly — useful, but not what every app does.",
+        technical: "getent hosts name uses NSS. dig @server bypasses NSS and queries a nameserver directly: useful, but not what every app does.",
         analogy: "hosts file is your personal address book. DNS is the public directory. nsswitch chooses the order.",
         example: {
           command: "getent ahosts example.com | head",
@@ -1038,13 +1038,13 @@ const baseTopics: Topic[] = [
     summary: "Packages are signed bundles with metadata and dependencies, served from repositories.",
     why: "Installing random binaries is how servers rot.",
     prerequisites: ["distributions"],
-    references: [{ label: "Debian Administrator's Handbook — APT", href: "https://debian-handbook.info/" }],
+    references: [{ label: "Debian Administrator's Handbook, APT", href: "https://debian-handbook.info/" }],
     concepts: [
       concept({
         id: "repo",
         title: "Repositories and dependencies",
         simple:
-          "A package manager works from a catalogue of what is available and where to download it. That catalogue is a local copy of what the distribution's servers published, and it goes out of date. Installing involves reading the catalogue, working out what else the package needs, downloading all of it, and unpacking it in the right order. Dependency resolution is the part doing the real work: asking for one package can bring in dozens, each because something else required it. This is also why installing software by hand into the same directories causes trouble later — the package manager has no record of it.",
+          "A package manager works from a catalogue of what is available and where to download it. That catalogue is a local copy of what the distribution's servers published, and it goes out of date. Installing involves reading the catalogue, working out what else the package needs, downloading all of it, and unpacking it in the right order. Dependency resolution is the part doing the real work: asking for one package can bring in dozens, each because something else required it. This is also why installing software by hand into the same directories causes trouble later. The package manager has no record of it.",
         technical: "A repository is a URL with metadata (Packages/repodata). Pinning, holds, and version locks matter in production. RPM and DEB both separate high-level solvers from low-level unpackers.",
         analogy: "A repo is a grocery chain. The solver is your shopping list expanding into ingredients. dpkg/rpm is putting items in the cupboard.",
         example: {
@@ -1075,7 +1075,7 @@ const baseTopics: Topic[] = [
         id: "script",
         title: "A safe-enough script skeleton",
         simple:
-          "A shell script is a file of commands run in order, and there are a few things that separate one that works from one that fails quietly. It starts with a line naming the interpreter, so the right shell runs it. It should stop when something fails, because the default is to carry on to the next line regardless — a script whose first step failed will otherwise happily proceed to delete or deploy. Variables should be quoted, because unquoted values split apart at spaces. And errors belong on the error stream, so that piping the output somewhere does not swallow the explanation of what went wrong.",
+          "A shell script is a file of commands run in order, and there are a few things that separate one that works from one that fails quietly. It starts with a line naming the interpreter, so the right shell runs it. It should stop when something fails, because the default is to carry on to the next line regardless. A script whose first step failed will otherwise happily proceed to delete or deploy. Variables should be quoted, because unquoted values split apart at spaces. And errors belong on the error stream, so that piping the output somewhere does not swallow the explanation of what went wrong.",
         technical: "#!/usr/bin/env bash. set -euo pipefail helps but has pitfalls (conditionals, pipelines). Prefer explicit error handling for critical paths. Exit codes: 0 success, non-zero failure. POSIX vs Bash: arrays and [[ ]] are Bash.",
         analogy: "A script is a recipe card. Shebang chooses the chef. set -u refuses missing ingredients instead of silently cooking air.",
         example: {
@@ -1106,7 +1106,7 @@ const baseTopics: Topic[] = [
         id: "fd",
         title: "Descriptors and pipes",
         simple:
-          "Every process starts with three channels already open, and they are numbered. Zero is input, where a command reads from when you do not name a file. One is normal output. Two is error output, deliberately kept separate so that error messages still reach you when the real output is being redirected somewhere else. Redirection and pipes are both just ways of reattaching those numbered channels to something other than your terminal: to a file, or to another process. This numbering is why redirecting errors is written with a 2 in front — it is the channel number, not an arbitrary piece of syntax.",
+          "Every process starts with three channels already open, and they are numbered. Zero is input, where a command reads from when you do not name a file. One is normal output. Two is error output, deliberately kept separate so that error messages still reach you when the real output is being redirected somewhere else. Redirection and pipes are both just ways of reattaching those numbered channels to something other than your terminal: to a file, or to another process. This numbering is why redirecting errors is written with a 2 in front. It is the channel number, not an arbitrary piece of syntax.",
         technical: "The kernel pipe has a buffer. Writers block when full; readers block when empty. 2>&1 duplicates stderr onto stdout. Process substitution <(cmd) is Bash, not POSIX.",
         analogy: "Pipes are plumbing. Redirects are valves to tanks (files). 2>&1 dumps the error pipe into the same tank as output.",
         example: {
@@ -1117,7 +1117,7 @@ const baseTopics: Topic[] = [
         mistakes: ["cmd >f 2>&1 vs cmd 2>&1 >f order.", "grep in a pipeline hiding exit codes without pipefail."],
         practices: ["Keep logs on stderr.", "tee for human+file.", "Use -- to protect operands."],
         exercise: { prompt: "Make a command save both stdout and stderr to the same file while still printing on screen.", solution: "cmd 2>&1 | tee log.txt" },
-        interview: { question: "What is the difference between 2>&1 >f and >f 2>&1?", answer: "Redirections apply left to right. >f 2>&1 sends both to the file. 2>&1 >f sends stderr to the old stdout (terminal) then points stdout at the file — stderr stays on the terminal." },
+        interview: { question: "What is the difference between 2>&1 >f and >f 2>&1?", answer: "Redirections apply left to right. >f 2>&1 sends both to the file. 2>&1 >f sends stderr to the old stdout (terminal) then points stdout at the file: stderr stays on the terminal." },
         related: ["bash-scripting"],
       }),
     ],
@@ -1128,7 +1128,7 @@ const baseTopics: Topic[] = [
     level: 7,
     difficulty: "Intermediate",
     minutes: 20,
-    summary: "Backup, log grep, disk check, service check, file organizer — patterns you can adapt.",
+    summary: "Backup, log grep, disk check, service check, file organizer, patterns you can adapt.",
     why: "Theory sticks when it ships a useful script.",
     prerequisites: ["bash-scripting", "pipes-redirection"],
     references: [{ label: "ShellCheck wiki", href: "https://www.shellcheck.net/wiki/" }],
@@ -1137,7 +1137,7 @@ const baseTopics: Topic[] = [
         id: "backup",
         title: "Backup with tar (safe pattern)",
         simple:
-          "A backup script looks trivial and has several details that decide whether it is useful when you need it. Archive with relative paths, so the contents can be restored somewhere other than exactly where they came from. Include the date in the filename, so you can tell versions apart and expire old ones. Write to a temporary name and move it into place only when complete, because a move within one filesystem is atomic — that way a backup interrupted halfway never appears as a finished file. And the step everyone skips: restore one, because an untested backup is a belief rather than a backup.",
+          "A backup script looks trivial and has several details that decide whether it is useful when you need it. Archive with relative paths, so the contents can be restored somewhere other than exactly where they came from. Include the date in the filename, so you can tell versions apart and expire old ones. Write to a temporary name and move it into place only when complete, because a move within one filesystem is atomic: that way a backup interrupted halfway never appears as a finished file. And the step everyone skips: restore one, because an untested backup is a belief rather than a backup.",
         technical: "tar -C src . -czf dest.tar.gz avoids absolute paths. Check tar's exit code. Do not tar / without excludes. For hosts, real backup tools (restic, borg, vendor snapshots) are better than homemade tar alone.",
         analogy: "Pack a suitcase from inside the room (relative paths) so unpacking does not recreate /home/you on someone else's machine accidentally at the root.",
         example: {
@@ -1168,7 +1168,7 @@ const baseTopics: Topic[] = [
         id: "unit",
         title: "Units",
         simple:
-          "A service definition is a short text file answering the questions the system needs to start something reliably. What command runs it. What must already be working before it starts — the network, a mounted disk, a database. What should happen if it exits: leave it alone, or restart it, and how often before giving up. Which user it runs as, and what limits apply to it. The value is that all of this is declared rather than scripted, so the system can start services in the right order, restart what fails, and tell you honestly whether something is running.",
+          "A service definition is a short text file answering the questions the system needs to start something reliably. What command runs it. What must already be working before it starts. The network, a mounted disk, a database. What should happen if it exits: leave it alone, or restart it, and how often before giving up. Which user it runs as, and what limits apply to it. The value is that all of this is declared rather than scripted, so the system can start services in the right order, restart what fails, and tell you honestly whether something is running.",
         technical: "Types: .service .socket .timer .mount .target. [Unit] After/Requires/Wants. [Service] Type=simple|forking|notify, ExecStart, User. Override with systemctl edit which writes /etc/systemd/system/unit.d/.",
         analogy: "A unit is an employee handbook page: who to hire, what they need on the desk, what to do if they faint.",
         example: {
@@ -1200,7 +1200,7 @@ const baseTopics: Topic[] = [
         id: "journal",
         title: "journalctl and cron",
         simple:
-          "Two jobs that used to need separate tools are now part of the same system. Logs from every service go into one indexed store, so you query it by service, by time, or by severity rather than guessing which file to read and grepping it. Scheduled work can likewise be defined as a unit with a timer, which means its output lands in the same log and a failure leaves evidence instead of vanishing. The older cron is still perfectly good and is portable to systems without systemd — but a cron job that fails silently is the classic problem the newer approach was designed to remove.",
+          "Two jobs that used to need separate tools are now part of the same system. Logs from every service go into one indexed store, so you query it by service, by time, or by severity rather than guessing which file to read and grepping it. Scheduled work can likewise be defined as a unit with a timer, which means its output lands in the same log and a failure leaves evidence instead of vanishing. The older cron is still perfectly good and is portable to systems without systemd, but a cron job that fails silently is the classic problem the newer approach was designed to remove.",
         technical: "Journals may be volatile in /run or persistent in /var/log/journal. Rate limiting exists. Cron uses a minimal environment. Timers can Persistent=true to catch up after downtime.",
         analogy: "journalctl is the black box recorder. cron is a paper alarm clock. timers are calendar invites that systemd actually honors after a reboot if you ask.",
         example: {
@@ -1231,8 +1231,8 @@ const baseTopics: Topic[] = [
         id: "identity",
         title: "Host identity",
         simple:
-          "A handful of settings define what a machine is and who may reach it, and each has a dedicated tool rather than a file to edit by hand. The hostname is what the machine calls itself in logs and on the network. Time configuration covers both the timezone and whether the clock is being kept synchronised — the second matters far more than it sounds, because certificates are only valid within a time window and a drifting clock breaks secure connections in ways that blame the certificate. The SSH daemon's configuration decides who can log in and how, which is the one to change most carefully.",
-        technical: "Static hostname persists in /etc/hostname. Wrong time breaks TLS validation and log correlation. Locale affects sort order and decimal commas — use C.UTF-8 in servers when you want predictability.",
+          "A handful of settings define what a machine is and who may reach it, and each has a dedicated tool rather than a file to edit by hand. The hostname is what the machine calls itself in logs and on the network. Time configuration covers both the timezone and whether the clock is being kept synchronised. The second matters far more than it sounds, because certificates are only valid within a time window and a drifting clock breaks secure connections in ways that blame the certificate. The SSH daemon's configuration decides who can log in and how, which is the one to change most carefully.",
+        technical: "Static hostname persists in /etc/hostname. Wrong time breaks TLS validation and log correlation. Locale affects sort order and decimal commas: use C.UTF-8 in servers when you want predictability.",
         analogy: "A shop sign (hostname), a wall clock (NTP), a language on the forms (locale), and the lock on the back door (sshd).",
         example: {
           command: "timedatectl | sed -n '1,8p'",
@@ -1241,7 +1241,7 @@ const baseTopics: Topic[] = [
         },
         mistakes: ["Disabling NTP.", "PermitRootLogin yes with passwords on the internet."],
         practices: ["UTC on servers.", "config tests: sshd -t."],
-        exercise: { prompt: "List three sshd_config keys you would set on a public VM.", solution: "PasswordAuthentication no, PermitRootLogin no (or prohibit-password), AllowUsers, maybe Port only if combined with firewall — keys and updates matter more than security by obscure port." },
+        exercise: { prompt: "List three sshd_config keys you would set on a public VM.", solution: "PasswordAuthentication no, PermitRootLogin no (or prohibit-password), AllowUsers, maybe Port only if combined with firewall, keys and updates matter more than security by obscure port." },
         interview: { question: "Why UTC on servers?", answer: "Avoid DST shifts in logs and DST bugs; convert in the UI. Fleet-wide correlation is simpler." },
         related: ["linux-security"],
       }),
@@ -1262,7 +1262,7 @@ const baseTopics: Topic[] = [
         id: "block",
         title: "lsblk before you touch anything",
         simple:
-          "Before doing anything to a disk you need to know exactly which device you are about to write to, and device names are less predictable than tutorials suggest — the first disk is sda on some systems, nvme0n1 on others, vda on virtual machines. Listing the block devices shows each one's size, what filesystem is on it, its unique identifier, and crucially whether it is currently mounted. That last column is the check that matters, because commands which partition or format do not ask for confirmation and cannot be undone. If the device you were about to format has a mount point, stop.",
+          "Before doing anything to a disk you need to know exactly which device you are about to write to, and device names are less predictable than tutorials suggest. The first disk is sda on some systems, nvme0n1 on others, vda on virtual machines. Listing the block devices shows each one's size, what filesystem is on it, its unique identifier, and crucially whether it is currently mounted. That last column is the check that matters, because commands which partition or format do not ask for confirmation and cannot be undone. If the device you were about to format has a mount point, stop.",
         technical: "NVMe names like /dev/nvme0n1p2 vs SCSI /dev/sda2 vs virtio /dev/vda. GPT supports large disks and many partitions; MBR is legacy 2 TiB-ish with 4 primary slots. ext4 is the common general-purpose FS; XFS is common on RHEL data volumes; Btrfs adds snapshots.",
         analogy: "A warehouse (disk), painted lanes (partitions), shelving system (filesystem). Formatting is throwing out the old shelving.",
         example: {
@@ -1293,7 +1293,7 @@ const baseTopics: Topic[] = [
         id: "lvm",
         title: "Capacity tools",
         simple:
-          "Two different questions about disk space need two different commands, used in that order. The first reports each mounted filesystem's capacity and usage, which tells you which filesystem is full — a machine has several and usually only one is the problem. The second adds up what directories are consuming, which tells you where the space went. Running the second first is how people spend twenty minutes measuring a filesystem that was never full. There is also a second way to run out: a filesystem can exhaust its supply of file records while still reporting free space, so creating a file fails for no visible reason.",
+          "Two different questions about disk space need two different commands, used in that order. The first reports each mounted filesystem's capacity and usage, which tells you which filesystem is full. A machine has several and usually only one is the problem. The second adds up what directories are consuming, which tells you where the space went. Running the second first is how people spend twenty minutes measuring a filesystem that was never full. There is also a second way to run out: a filesystem can exhaust its supply of file records while still reporting free space, so creating a file fails for no visible reason.",
         technical: "LVM: PV → VG → LV. Grow PV, lvextend, then xfs_growfs or resize2fs. fstab fields: device, mountpoint, type, options, dump, pass.",
         analogy: "df is the fuel gauge. du is opening compartments to find the bowling ball.",
         example: {
@@ -1303,7 +1303,7 @@ const baseTopics: Topic[] = [
         },
         mistakes: ["Deleting files still held open and wondering why df is unchanged.", "resizing LV without growing the filesystem."],
         practices: ["df -hT then du -xhd1.", "noatime only when you understand backup/mail tools that use atime."],
-        exercise: { prompt: "A disk-full alert: write the first five commands you run.", solution: "df -hT; df -i; du -xhd1 /; lsblk; journalctl -p err -b — then drill into the largest mount." },
+        exercise: { prompt: "A disk-full alert: write the first five commands you run.", solution: "df -hT; df -i; du -xhd1 /; lsblk; journalctl -p err -b, then drill into the largest mount." },
         interview: { question: "df shows 50% used but creating files fails. What next?", answer: "df -i for inode exhaustion; also check readonly remount, quotas, and permissions." },
         related: ["performance-basics"],
       }),
@@ -1324,7 +1324,7 @@ const baseTopics: Topic[] = [
         id: "mac",
         title: "Defense in layers",
         simple:
-          "There are several independent layers deciding whether an action is allowed, and a refusal from any one of them looks much the same. The familiar layer is ownership and permission bits, which the file's owner can change at will. On top of that, most enterprise systems run a mandatory policy — SELinux or AppArmor — that constrains what each program may do regardless of who runs it, and which even root cannot simply override. Separately, the firewall decides what can reach the machine, and the SSH configuration decides who may log in. Diagnosing an access problem means knowing which layer said no.",
+          "There are several independent layers deciding whether an action is allowed, and a refusal from any one of them looks much the same. The familiar layer is ownership and permission bits, which the file's owner can change at will. On top of that, most enterprise systems run a mandatory policy, SELinux or AppArmor, that constrains what each program may do regardless of who runs it, and which even root cannot simply override. Separately, the firewall decides what can reach the machine, and the SSH configuration decides who may log in. Diagnosing an access problem means knowing which layer said no.",
         technical: "SELinux labels (type enforcement) vs AppArmor path-based profiles. Capabilities split root powers. seccomp filters syscalls. Auditd records security events.",
         analogy: "Locks on doors (DAC), building rules that apply even to the owner (MAC), a fence (firewall), and a guest list (SSH).",
         example: {
@@ -1356,7 +1356,7 @@ const baseTopics: Topic[] = [
         id: "load",
         title: "Load, memory, I/O",
         simple:
-          "Three numbers are commonly misread. Load average is not a percentage: it counts tasks running or waiting, so it means nothing until compared with the processor count, and on Linux it also includes tasks stuck waiting for a slow disk. Memory marked as used includes the cache of file contents, which is given back the instant anything needs it, so a server reporting almost all memory used is usually healthy. And for most applications, how long each disk operation takes matters far more than how much data per second the disk can move — a fast disk with high latency still feels slow.",
+          "Three numbers are commonly misread. Load average is not a percentage: it counts tasks running or waiting, so it means nothing until compared with the processor count, and on Linux it also includes tasks stuck waiting for a slow disk. Memory marked as used includes the cache of file contents, which is given back the instant anything needs it, so a server reporting almost all memory used is usually healthy. And for most applications, how long each disk operation takes matters far more than how much data per second the disk can move. A fast disk with high latency still feels slow.",
         technical: "On Linux, /proc/loadavg. free's available is the better 'can I allocate' number. vmstat 1: r (run queue), si/so swap, wa I/O wait. iostat await and %util. Context switches in vmstat cs.",
         analogy: "A supermarket: load is how many people are in line plus those frozen at a broken card reader (D state). Cache is stock on the shelf, not trash.",
         example: {
@@ -1387,7 +1387,7 @@ const baseTopics: Topic[] = [
         id: "tcp",
         title: "TCP states on Linux",
         simple:
-          "A connection passes through states, and three of them are what you see most often. Listening means a server is waiting and nothing has connected yet. Established is a live connection with traffic flowing. Time-wait is a connection that has closed but is being remembered for a couple of minutes, so that a delayed packet from it cannot be mistaken for part of a new connection reusing the same ports. The last one is correct behaviour rather than a leak, and seeing thousands after a load test is expected — it only matters if the volume exhausts the supply of local port numbers.",
+          "A connection passes through states, and three of them are what you see most often. Listening means a server is waiting and nothing has connected yet. Established is a live connection with traffic flowing. Time-wait is a connection that has closed but is being remembered for a couple of minutes, so that a delayed packet from it cannot be mistaken for part of a new connection reusing the same ports. The last one is correct behaviour rather than a leak, and seeing thousands after a load test is expected. It only matters if the volume exhausts the supply of local port numbers.",
         technical: "Three-way handshake SYN, SYN-ACK, ACK. Connection refused: no listener (RST). Timeout: filter drop. ss -tmi shows TCP_INFO. ephemeral ports can exhaust.",
         analogy: "LISTEN is an open ticket window. TIME-WAIT is staying at the counter for a moment so a delayed letter does not open a new conversation with the wrong meaning.",
         example: {
@@ -1397,7 +1397,7 @@ const baseTopics: Topic[] = [
         },
         mistakes: ["Tuning TIME-WAIT away without understanding NAT middleboxes.", "Assuming refused == firewall."],
         practices: ["ss -tnp for process.", "packet capture only with authorization."],
-        exercise: { prompt: "Connection refused vs timed out — difference?", solution: "Refused: host reached, no listener (RST). Timed out: drops, routing blackhole, or filtered SYN." },
+        exercise: { prompt: "Connection refused vs timed out, difference?", solution: "Refused: host reached, no listener (RST). Timed out: drops, routing blackhole, or filtered SYN." },
         interview: { question: "What is a socket?", answer: "A communication endpoint. On Linux, a socket is a file descriptor referring to a kernel object that can be a TCP/UDP/Unix domain endpoint." },
         related: ["namespaces-cgroups"],
       }),
@@ -1409,7 +1409,7 @@ const baseTopics: Topic[] = [
     level: 13,
     difficulty: "Advanced",
     minutes: 22,
-    summary: "Containers are processes with isolated namespaces and limited cgroups — not a second kernel.",
+    summary: "Containers are processes with isolated namespaces and limited cgroups, not a second kernel.",
     why: "Docker/Kubernetes questions are Linux questions.",
     prerequisites: ["process-model", "tcp-and-sockets"],
     references: [{ label: "namespaces(7)", href: "https://man7.org/linux/man-pages/man7/namespaces.7.html" }],
@@ -1450,13 +1450,13 @@ const baseTopics: Topic[] = [
         id: "vm",
         title: "Pages, cache, IPC",
         simple:
-          "Memory does more than hold running programs. A large part of it caches the contents of files that have been read, so reading the same file again never touches the disk — this is why a repeated command is dramatically faster and why a server showing most of its memory in use is usually healthy. Separately, processes that need to exchange data have several ways to do it without going through a file: pipes for a simple stream, sockets for something more structured, or mapping the same region of memory into both so they are quite literally looking at the same bytes.",
+          "Memory does more than hold running programs. A large part of it caches the contents of files that have been read, so reading the same file again never touches the disk. This is why a repeated command is dramatically faster and why a server showing most of its memory in use is usually healthy. Separately, processes that need to exchange data have several ways to do it without going through a file: pipes for a simple stream, sockets for something more structured, or mapping the same region of memory into both so they are quite literally looking at the same bytes.",
         technical: "OOM killer scores processes when reclaim fails. Dirty pages must be written back. epoll waits on many fds efficiently. POSIX shm and System V shm still exist; Unix sockets are preferred for many local RPC cases.",
         analogy: "Virtual memory is a huge desk overlay; physical RAM is the real desktop. The page cache is reference books left open. Pipes are speaking tubes.",
         example: {
           command: "free -h; ls /proc/$(pgrep -n bash | head -1)/fd | wc -l",
           output: "Mem: ...",
-          explanation: "A process fd directory lists its descriptors — each pipe/socket/file counts toward ulimit -n.",
+          explanation: "A process fd directory lists its descriptors, each pipe/socket/file counts toward ulimit -n.",
         },
         mistakes: ["Disabling swap without understanding reclaim on small VMs.", "Raising nproc/nofile without the application using them correctly."],
         practices: ["Watch /proc/meminfo Cached vs Available.", "ss -xl for Unix sockets."],
@@ -1481,7 +1481,7 @@ const baseTopics: Topic[] = [
         id: "posix",
         title: "POSIX and cousins",
         simple:
-          "POSIX is a written standard describing what a Unix-like system must provide: the shell language, a set of utilities with their required options, and the functions available to C programs. Its practical value is that it defines the portable subset. A script with #!/bin/sh using only standard features will run on Linux, macOS and BSD without modification. The complication is that the GNU tools on Linux and the BSD tools on macOS both extend the standard, in different directions — so a script that works on the machine you wrote it on tells you nothing about whether it is portable.",
+          "POSIX is a written standard describing what a Unix-like system must provide: the shell language, a set of utilities with their required options, and the functions available to C programs. Its practical value is that it defines the portable subset. A script with #!/bin/sh using only standard features will run on Linux, macOS and BSD without modification. The complication is that the GNU tools on Linux and the BSD tools on macOS both extend the standard, in different directions, so a script that works on the machine you wrote it on tells you nothing about whether it is portable.",
         technical: "System V vs BSD showed different ps flags, print subsystems, and init. Linux adopted a mix (systemd is neither). macOS: BSD commands, launchd, APFS, not systemd, not GNU coreutils by default.",
         analogy: "POSIX is the constitution. Distros and BSDs are states with extra laws. GNU flags are popular amendments not everyone ratified.",
         example: {
@@ -1512,13 +1512,13 @@ const baseTopics: Topic[] = [
         id: "prod",
         title: "How production differs from a laptop",
         simple:
-          "Running systems that matter changes your habits more than your knowledge. You log into machines less, because a change made by hand exists nowhere else and is lost at the next rebuild. You automate more, so the same change applies identically everywhere and is written down by definition. You assume things will fail and ask what happens when they do, rather than hoping. And you make changes you can reverse — knowing the specific undo before you start, because the moment you need it is the moment you are least able to work it out.",
+          "Running systems that matter changes your habits more than your knowledge. You log into machines less, because a change made by hand exists nowhere else and is lost at the next rebuild. You automate more, so the same change applies identically everywhere and is written down by definition. You assume things will fail and ask what happens when they do, rather than hoping. And you make changes you can reverse: knowing the specific undo before you start, because the moment you need it is the moment you are least able to work it out.",
         technical: "Immutable images, configuration management, central logs/metrics/traces, health checks, rolling restarts via systemd or orchestrators, secrets not in git, time sync, and tested restore. Cloud Linux is still Linux: same syscalls, extra metadata services.",
         analogy: "A home kitchen vs a restaurant: same knives, health code, tickets, and a prep list.",
         example: {
           command: "systemctl is-system-running 2>/dev/null || echo 'check PID 1'",
           output: "running",
-          explanation: "degraded means failed units — investigate before adding load.",
+          explanation: "degraded means failed units. Investigate before adding load.",
         },
         mistakes: ["Pet servers without backups.", "Debug by deleting logs.", "Hotfix on the only production node without a clone."],
         practices: ["Runbooks in the troubleshooting lab style.", "Every change reversible.", "Measure SLIs."],

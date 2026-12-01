@@ -179,10 +179,10 @@ export const mcqExtra: Mcq[] = [
   },
   {
     question: "A file is owned by root with mode 600 and you are in the same group. Can you read it?",
-    answer: "No — only the owner has any permission",
+    answer: "No, only the owner has any permission",
     choices: [
       "Yes, group read applies",
-      "No — only the owner has any permission",
+      "No, only the owner has any permission",
       "Yes, because you are in the same group",
       "Only if the directory is world-readable",
     ],
@@ -242,7 +242,7 @@ export const mcqExtra: Mcq[] = [
     category: "Security",
     difficulty: "Intermediate",
     explanation:
-      "Many programs need to map UIDs to names, so it must stay readable — which is exactly why the hashes moved out to /etc/shadow. It also lists system accounts such as www-data.",
+      "Many programs need to map UIDs to names, so it must stay readable, which is exactly why the hashes moved out to /etc/shadow. It also lists system accounts such as www-data.",
     tags: ["passwd", "uid"],
     topic: "users-groups",
   },
@@ -269,7 +269,7 @@ export const mcqExtra: Mcq[] = [
     category: "Processes",
     difficulty: "Intermediate",
     explanation:
-      "That is an orphan, and it is harmless — PID 1 reaps it when it finishes. A zombie is the opposite case: the child has exited and the parent has not collected its status.",
+      "That is an orphan, and it is harmless: PID 1 reaps it when it finishes. A zombie is the opposite case: the child has exited and the parent has not collected its status.",
     tags: ["orphan", "init"],
     topic: "process-control",
   },
@@ -308,17 +308,17 @@ export const mcqExtra: Mcq[] = [
   },
   {
     question: "What does 127.0.0.1 refer to?",
-    answer: "The loopback interface — this machine",
+    answer: "The loopback interface: this machine",
     choices: [
       "The default gateway",
-      "The loopback interface — this machine",
+      "The loopback interface: this machine",
       "A broadcast address",
       "The DNS resolver",
     ],
     category: "Networking",
     difficulty: "Beginner",
     explanation:
-      "Loopback traffic never leaves the host. A service bound only to 127.0.0.1 is unreachable from other machines — a very common cause of a working local test and a failing remote one.",
+      "Loopback traffic never leaves the host. A service bound only to 127.0.0.1 is unreachable from other machines. A very common cause of a working local test and a failing remote one.",
     tags: ["loopback", "binding"],
     topic: "net-fundamentals",
   },
@@ -361,7 +361,7 @@ export const mcqExtra: Mcq[] = [
     category: "Security",
     difficulty: "Intermediate",
     explanation:
-      "A changed key triggers the host-key warning — expected after a rebuild, and a man-in-the-middle signal otherwise. Never clear the entry without establishing which it is.",
+      "A changed key triggers the host-key warning: expected after a rebuild, and a man-in-the-middle signal otherwise. Never clear the entry without establishing which it is.",
     tags: ["ssh", "known_hosts"],
     topic: "remote-access",
   },
@@ -471,7 +471,7 @@ export const mcqExtra: Mcq[] = [
     category: "Troubleshooting",
     difficulty: "Advanced",
     explanation:
-      "Adding `nofail` to non-essential mounts avoids this. Verify a new entry with `mount -a` before rebooting — that is the check that catches it while it is still easy to fix.",
+      "Adding `nofail` to non-essential mounts avoids this. Verify a new entry with `mount -a` before rebooting: that is the check that catches it while it is still easy to fix.",
     tags: ["fstab", "boot"],
     topic: "lvm-and-fstab",
   },
@@ -509,7 +509,7 @@ export const mcqExtra: Mcq[] = [
     category: "Troubleshooting",
     difficulty: "Advanced",
     explanation:
-      "Check `ulimit -n` and raise it in the systemd unit with LimitNOFILE — a login-shell ulimit does not apply to a service. Sockets count as descriptors, so connection-heavy services hit it first.",
+      "Check `ulimit -n` and raise it in the systemd unit with LimitNOFILE. A login-shell ulimit does not apply to a service. Sockets count as descriptors, so connection-heavy services hit it first.",
     tags: ["ulimit", "descriptors"],
     topic: "production-linux",
   },
@@ -595,7 +595,7 @@ export const mcqExtra: Mcq[] = [
     category: "Unix",
     difficulty: "Intermediate",
     explanation:
-      "On Debian and Ubuntu /bin/sh is dash. Bash-only syntax such as [[ ]] or arrays fails there — a classic cause of a script that works by hand and breaks in a package hook.",
+      "On Debian and Ubuntu /bin/sh is dash. Bash-only syntax such as [[ ]] or arrays fails there. A classic cause of a script that works by hand and breaks in a package hook.",
     tags: ["posix", "sh", "dash"],
     topic: "unix-posix",
   },
@@ -617,10 +617,10 @@ export const mcqExtra: Mcq[] = [
   },
   {
     question: "A container exits immediately with no error. The most common cause is:",
-    answer: "Its main process finished — a container lives only as long as its PID 1",
+    answer: "Its main process finished: a container lives only as long as its PID 1",
     choices: [
       "The image is corrupt",
-      "Its main process finished — a container lives only as long as its PID 1",
+      "Its main process finished: a container lives only as long as its PID 1",
       "The host is out of memory",
       "The network is unavailable",
     ],
