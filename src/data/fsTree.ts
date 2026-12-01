@@ -30,7 +30,7 @@ export const fsTree: FsEntry[] = [
     detail:
       "On every current mainstream distribution these are symlinks into /usr (the “/usr merge”). /bin holds commands for all users, /sbin those intended for administration. The split predates initramfs, which now handles the early-boot problem it was invented for.",
     notable: [
-      { name: "/bin/sh", what: "The POSIX shell. On Debian and Ubuntu this is dash, not bash — the usual reason a script works interactively but fails with #!/bin/sh." },
+      { name: "/bin/sh", what: "The POSIX shell. On Debian and Ubuntu this is dash, not bash. The usual reason a script works interactively but fails with #!/bin/sh." },
       { name: "/sbin/init", what: "PID 1. A symlink to systemd on most distributions." },
     ],
     realWorld: "When a container image is missing a command, this is what it is missing.",
@@ -39,9 +39,9 @@ export const fsTree: FsEntry[] = [
     path: "/etc",
     purpose: "System-wide configuration, as editable text.",
     detail:
-      "Machine-local configuration only — never binaries, never data that changes on its own. Its text-file nature is what makes Linux configuration diffable, reviewable and safe to put in version control.",
+      "Machine-local configuration only, never binaries, never data that changes on its own. Its text-file nature is what makes Linux configuration diffable, reviewable and safe to put in version control.",
     notable: [
-      { name: "/etc/passwd", what: "Accounts. World-readable, and despite the name it holds no passwords — the x means the hash is in shadow." },
+      { name: "/etc/passwd", what: "Accounts. World-readable, and despite the name it holds no passwords. The x means the hash is in shadow." },
       { name: "/etc/shadow", what: "Password hashes. Mode 640, root-owned, readable only by the shadow group." },
       { name: "/etc/fstab", what: "Filesystems to mount at boot. A wrong entry here can leave a machine unbootable." },
       { name: "/etc/ssh/sshd_config", what: "SSH server policy. Validate with `sshd -t` before restarting." },
@@ -56,7 +56,7 @@ export const fsTree: FsEntry[] = [
       "Each user gets a directory they own. User-level settings live in dotfiles and in ~/.config, which is why a setting can differ between two accounts on one machine. Frequently a separate filesystem so a user cannot fill the root disk.",
     notable: [
       { name: "~/.ssh", what: "Keys and known_hosts. Must not be group- or world-writable or SSH silently refuses key auth." },
-      { name: "~/.bashrc", what: "Runs for interactive non-login shells — the usual home for aliases." },
+      { name: "~/.bashrc", what: "Runs for interactive non-login shells. The usual home for aliases." },
     ],
   },
   {
@@ -66,7 +66,7 @@ export const fsTree: FsEntry[] = [
       "Logs, spools, caches, databases and mail. It grows, which is precisely why it is the directory that fills a disk. On a server it is often its own filesystem so that runaway logs cannot take the root filesystem down with them.",
     notable: [
       { name: "/var/log", what: "Text logs. With systemd the journal is binary and lives in /var/log/journal." },
-      { name: "/var/lib", what: "State that packages own — databases, container images, package manager data." },
+      { name: "/var/lib", what: "State that packages own, databases, container images, package manager data." },
       { name: "/var/tmp", what: "Temporary files that must survive a reboot, unlike /tmp." },
     ],
     realWorld: "The first place to look when df reports a full disk.",
@@ -75,7 +75,7 @@ export const fsTree: FsEntry[] = [
     path: "/tmp",
     purpose: "Scratch space for anything, cleared regularly.",
     detail:
-      "World-writable with the sticky bit set (drwxrwxrwt), so any user may create files but only the owner may delete their own. On many systems it is a tmpfs, meaning it lives in RAM and vanishes on reboot — and counts against memory.",
+      "World-writable with the sticky bit set (drwxrwxrwt), so any user may create files but only the owner may delete their own. On many systems it is a tmpfs, meaning it lives in RAM and vanishes on reboot, and counts against memory.",
     realWorld: "A process writing large temporary files to a tmpfs /tmp is an unobvious cause of memory pressure.",
   },
   {
@@ -98,7 +98,7 @@ export const fsTree: FsEntry[] = [
     notable: [
       { name: "/proc/meminfo", what: "What `free` reads." },
       { name: "/proc/cmdline", what: "The kernel command line this boot used." },
-      { name: "/proc/<pid>/fd", what: "Every file descriptor a process holds — how you find a deleted file still consuming disk." },
+      { name: "/proc/<pid>/fd", what: "Every file descriptor a process holds, how you find a deleted file still consuming disk." },
       { name: "/proc/self", what: "A symlink to the reading process's own directory." },
     ],
     realWorld: "Answers questions no installed tool can, on a stripped-down container with no utilities.",
@@ -119,7 +119,7 @@ export const fsTree: FsEntry[] = [
     purpose: "Device nodes.",
     virtual: true,
     detail:
-      "Managed at runtime by udev. Character and block devices appear here as files so that ordinary read and write calls reach hardware — the clearest expression of “everything is a file”.",
+      "Managed at runtime by udev. Character and block devices appear here as files so that ordinary read and write calls reach hardware. The clearest expression of “everything is a file”.",
     notable: [
       { name: "/dev/null", what: "Discards everything written to it." },
       { name: "/dev/urandom", what: "Cryptographically suitable random bytes." },

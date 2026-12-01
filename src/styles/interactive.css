@@ -4,7 +4,7 @@
    ========================================================================== */
 
 .perm-builder,
-.flow,
+.hood,
 .fstree {
   margin: 28px 0;
   padding: 22px;
@@ -261,7 +261,7 @@
 
 /* ---- Flow diagram --------------------------------------------------------- */
 
-.flow-head {
+.hood-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -269,16 +269,16 @@
   gap: 12px;
 }
 
-.flow-head h3 {
+.hood-head h3 {
   margin: 0 0 6px;
 }
 
-.flow-intro {
+.hood-intro {
   max-width: 62ch;
   margin: 0;
 }
 
-.flow-rail {
+.hood-rail {
   display: flex;
   gap: 8px;
   margin: 20px 0 0;
@@ -287,7 +287,7 @@
   scrollbar-width: thin;
 }
 
-.flow-step {
+.hood-step {
   position: relative;
   flex: 1 0 140px;
   display: grid;
@@ -302,7 +302,7 @@
 }
 
 /* Short connector joining each step to the next. */
-.flow-step:not(:last-child)::after {
+.hood-step:not(:last-child)::after {
   content: "";
   position: absolute;
   right: -8px;
@@ -312,37 +312,37 @@
   background: var(--border-strong);
 }
 
-.flow-step.is-past {
+.hood-step.is-past {
   border-color: color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--text);
 }
 
-.flow-step.is-active {
+.hood-step.is-active {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-text);
   transform: translateY(-2px);
 }
 
-.flow-step-index {
+.hood-step-index {
   font-family: var(--font-mono);
   font-size: 11px;
   opacity: 0.7;
 }
 
-.flow-step-label {
+.hood-step-label {
   font-weight: 600;
   font-size: 14px;
   line-height: 1.25;
 }
 
-.flow-step-caption {
+.hood-step-caption {
   font-family: var(--font-mono);
   font-size: 11.5px;
   opacity: 0.8;
 }
 
-.flow-panel {
+.hood-panel {
   margin-top: 16px;
   padding: 16px 18px;
   border: 1px solid var(--border);
@@ -350,17 +350,17 @@
   background: var(--surface-2);
 }
 
-.flow-panel h4 {
+.hood-panel h4 {
   margin: 0 0 8px;
   font-size: 16px;
 }
 
-.flow-panel p {
+.hood-panel p {
   margin: 0 0 12px;
   max-width: 72ch;
 }
 
-.flow-takeaway {
+.hood-takeaway {
   margin: 16px 0 0;
   padding-top: 14px;
   border-top: 1px solid var(--border);
@@ -528,7 +528,7 @@
 
 @media (max-width: 620px) {
   .perm-builder,
-  .flow,
+  .hood,
   .fstree {
     padding: 16px 14px;
   }

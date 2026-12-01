@@ -17,6 +17,7 @@ import "./styles/hero.css";
 import "./styles/shell.css";
 import "./styles/dash.css";
 import "./styles/glossary.css";
+import "./styles/flow.css";
 import "./styles/mobile.css";
 import { HomePage } from "./pages/HomePage.tsx";
 

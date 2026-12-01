@@ -168,7 +168,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["curl"],
     hints: ["-I", "-L if redirects"],
-    approach: "-I uses HEAD; some servers dislike HEAD — then curl -sI or -D -.",
+    approach: "-I uses HEAD; some servers dislike HEAD, then curl -sI or -D -.",
     solution: "curl -sI https://example.com",
   },
   {
@@ -305,7 +305,7 @@ export const challenges: Challenge[] = [
 
 export function challengeForDate(d = new Date()) {
   // Day of the year by the local calendar, so the challenge changes at the
-  // learner's midnight — the same moment "Logged for today" resets.
+  // learner's midnight: the same moment "Logged for today" resets.
   const day = (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 86400000;
   return challenges[day % challenges.length];
 }

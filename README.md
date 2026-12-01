@@ -2,7 +2,7 @@
 
 **From first command to system mastery.**
 
-An interactive Linux and Unix learning environment. Start at "what is an operating system", finish at production troubleshooting, kernel internals and interview readiness — without leaving the browser.
+An interactive Linux and Unix learning environment. Start at "what is an operating system", finish at production troubleshooting, kernel internals and interview readiness, without leaving the browser.
 
 No account, no server, no backend. Progress lives in `localStorage` on the device you learn on.
 
@@ -44,7 +44,7 @@ These numbers are counted from the content at build time by `scripts/content-sta
 | **11** | cheat sheets |
 | **37** | glossary terms, defined inline where they first appear |
 
-Every interview question is either hand-written or derived from a lesson field that was already authored as a question and an answer — a concept's own interview Q&A, its exercise, its worked output, its common mistake. Prose restated as a pseudo-question ("explain in simple terms: X") is deliberately **not** generated, because padding a counter is not the same as having questions.
+Every interview question is either hand-written or derived from a lesson field that was already authored as a question and an answer. A concept's own interview Q&A, its exercise, its worked output, its common mistake. Prose restated as a pseudo-question ("explain in simple terms: X") is deliberately **not** generated, because padding a counter is not the same as having questions.
 
 ## The curriculum
 
@@ -61,43 +61,43 @@ Sixteen levels, in dependency order:
 | 06 | Package management | 14 | Unix and POSIX |
 | 07 | Bash scripting | 15 | Production Linux |
 
-Each level shows its status — locked, available, in progress, completed, mastered — and draws a rail that fills as you finish its modules. Nothing is gated: if you already know a level, skip it and the map catches up.
+Each level shows its status (locked, available, in progress, completed, mastered) and draws a rail that fills as you finish its modules. Nothing is gated: if you already know a level, skip it and the map catches up.
 
 ## Features
 
 ### Learning
 
-- **Modules** — simple explanation, technical explanation, analogy, worked example with real output, common mistakes, best practices, an exercise, and interview relevance
-- **Mastery** — four independent signals per module (read, practised, quiz passed, interview tested) rather than one "completed" tick, each linking to the thing that would satisfy it
+- **Modules**: simple explanation, technical explanation, analogy, worked example with real output, common mistakes, best practices, an exercise, and interview relevance
+- **Mastery**: four independent signals per module (read, practised, quiz passed, interview tested) rather than one "completed" tick, each linking to the thing that would satisfy it
 - **Focus mode** — <kbd>f</kbd> strips the shell down to the lesson
-- **Continue learning** — the home page resumes at the next unfinished module
+- **Continue learning**: the home page resumes at the next unfinished module
 
 ### Interactive explainers
 
-- **Permission builder** — toggle any bit and the mode string, the octal value and the `chmod` command move together; special bits included, and the meaning of each bit differs correctly between a file and a directory
-- **Under the hood** — step through what actually happens when you type `ls`, open a URL, fork a process, or build a pipeline
-- **Filesystem tree** — every top-level directory, including which ones the kernel generates rather than stores
+- **Permission builder**: toggle any bit and the mode string, the octal value and the `chmod` command move together; special bits included, and the meaning of each bit differs correctly between a file and a directory
+- **Under the hood**: step through what actually happens when you type `ls`, open a URL, fork a process, or build a pipeline
+- **Filesystem tree**: every top-level directory, including which ones the kernel generates rather than stores
 
 ### Practice
 
-- **Terminal sandbox** — a simulated shell over an in-memory filesystem. Pipes, `>` and `>>` redirection, `*` and `?` globbing, tab completion, and command history. Filters read stdin when given no file, so `cat f | grep x | wc -l` behaves. Nothing reaches the host.
-- **Command explorer** — 128 commands with syntax, flags, examples, real-world use, mistakes, copy, and try-in-terminal
-- **Interview Arena** — filter by category, difficulty, OS family and bookmarks; multiple-choice questions are answerable with immediate feedback; revealing an answer points at the lesson that teaches it
-- **Quizzes** — 10, 25 or 50 questions, then score and weak areas
-- **Daily challenge** — one practical task, hints before solutions
-- **Incident labs** — disk full, high CPU, DNS failure, SSH lockout, zombies, and more
+- **Terminal sandbox**: a simulated shell over an in-memory filesystem. Pipes, `>` and `>>` redirection, `*` and `?` globbing, tab completion, and command history. Filters read stdin when given no file, so `cat f | grep x | wc -l` behaves. Nothing reaches the host.
+- **Command explorer**: 128 commands with syntax, flags, examples, real-world use, mistakes, copy, and try-in-terminal
+- **Interview Arena**: filter by category, difficulty, OS family and bookmarks; multiple-choice questions are answerable with immediate feedback; revealing an answer points at the lesson that teaches it
+- **Quizzes**: 10, 25 or 50 questions, then score and weak areas
+- **Daily challenge**: one practical task, hints before solutions
+- **Incident labs**: disk full, high CPU, DNS failure, SSH lockout, zombies, and more
 
 ### Everywhere
 
 - **Command palette** — <kbd>Ctrl</kbd>+<kbd>K</kbd> searches modules, commands, questions and cheat sheets
 - **Keyboard shortcuts** — <kbd>?</kbd> for the list; <kbd>n</kbd>/<kbd>p</kbd> between modules, <kbd>g</kbd> then a letter to jump, <kbd>r</kbd> for a random question, <kbd>t</kbd> for theme
-- **Seven palettes** — light, paper, dark, midnight, forest, contrast, and system; three type choices
-- **Reading progress** — a scroll-driven bar on lesson pages, and an "on this page" list that tracks the section you are actually reading
-- **Accessibility** — semantic HTML, keyboard-reachable interactive diagrams, visible focus states, and `prefers-reduced-motion` honoured throughout
+- **Seven palettes**: light, paper, dark, midnight, forest, contrast, and system; three type choices
+- **Reading progress**: a scroll-driven bar on lesson pages, and an "on this page" list that tracks the section you are actually reading
+- **Accessibility**: semantic HTML, keyboard-reachable interactive diagrams, visible focus states, and `prefers-reduced-motion` honoured throughout
 
 ### Design system
 
-Everything visual resolves to tokens in `src/styles/tokens.css`: a fluid type scale, a 4px spacing rhythm, a radius ladder, and a four-step elevation ladder derived from one per-theme shadow colour — so dark palettes get deep soft shadows and light ones tight crisp shadows without either being hand-tuned. All seven themes inherit the same structure.
+Everything visual resolves to tokens in `src/styles/tokens.css`: a fluid type scale, a 4px spacing rhythm, a radius ladder, and a four-step elevation ladder derived from one per-theme shadow colour, so dark palettes get deep soft shadows and light ones tight crisp shadows without either being hand-tuned. All seven themes inherit the same structure.
 
 ### Measured
 
@@ -108,7 +108,7 @@ Everything visual resolves to tokens in `src/styles/tokens.css`: a fluid type sc
 | CLS | **0** |
 | First load | 2 chunks. The lesson corpus and question bank build on idle, after first paint |
 
-Most pages never download the corpus at all: the build emits a link-level catalog — 40 modules and 16 levels, no lesson bodies — that the home page, roadmap, dashboard and all progress maths work from. `sitemap.xml` (191 routes) and `llms.txt` are generated from the same content, so a new module appears in them automatically; `robots.txt` is a static file that points crawlers at the sitemap.
+Most pages never download the corpus at all: the build emits a link-level catalog (40 modules and 16 levels, no lesson bodies) that the home page, roadmap, dashboard and all progress maths work from. `sitemap.xml` (191 routes) and `llms.txt` are generated from the same content, so a new module appears in them automatically; `robots.txt` is a static file that points crawlers at the sitemap.
 
 Destructive tools — `rm`, `dd`, `mkfs`, `fdisk`, `chmod -R`, `rsync --delete` — carry warnings and safe examples. The sandbox refuses `rm -rf /` the way a real system does.
 
@@ -131,7 +131,7 @@ Destructive tools — `rm`, `dd`, `mkfs`, `fdisk`, `chmod -R`, `rsync --delete` 
 | UI | React 19, TypeScript |
 | Build | Vite 8 |
 | Routing | React Router 7, code-split per route |
-| Styling | Hand-written CSS with design tokens — no framework |
+| Styling | Hand-written CSS with design tokens. No framework |
 | State | `localStorage`, no account |
 | Hosting | GitHub Pages from this repository |
 
@@ -182,7 +182,7 @@ npm run stats        # print content counts and integrity problems
 
 GitHub Pages, published from this repository by `.github/workflows/pages.yml` on every push to `main`. It installs, builds, and publishes `dist/`. Pages is set to **Source: GitHub Actions**.
 
-The site is served from the custom domain `linuxbashbound.duckdns.org`, so it sits at the root and needs no base path — vite's default of `/` is correct. `public/CNAME` is what tells Pages to serve it there, and the DuckDNS record is an A record pointing at `185.199.108.153`, one of the GitHub Pages addresses.
+The site is served from the custom domain `linuxbashbound.duckdns.org`, so it sits at the root and needs no base path: vite's default of `/` is correct. `public/CNAME` is what tells Pages to serve it there, and the DuckDNS record is an A record pointing at `185.199.108.153`, one of the GitHub Pages addresses.
 
 Deep links survive a refresh: `public/404.html` stashes the requested path and `src/main.tsx` restores it before the router mounts.
 
@@ -190,10 +190,10 @@ Deep links survive a refresh: `public/404.html` stashes the requested path and `
 
 Issues and pull requests are welcome.
 
-- **Add a module** — a new entry in `src/data/topics.ts`, listed on a level in `src/data/roadmap.ts`. `npm run stats` will tell you if it is unreachable.
-- **Add a command** — an entry in `src/data/commands.ts`. Related commands that this site does not document render as plain text rather than dead links.
+- **Add a module**: a new entry in `src/data/topics.ts`, listed on a level in `src/data/roadmap.ts`. `npm run stats` will tell you if it is unreachable.
+- **Add a command**: an entry in `src/data/commands.ts`. Related commands that this site does not document render as plain text rather than dead links.
 - **Add interview questions** — `src/data/questions.ts`. Hand-written entries only; please do not add generators that restate prose as questions.
-- **Add an explainer** — a new flow is a data entry in `src/data/flows.ts`, then one line in `src/components/interactive/forTopic.tsx`.
+- **Add an explainer**: a new flow is a data entry in `src/data/flows.ts`, then one line in `src/components/interactive/forTopic.tsx`.
 
 Before opening a PR, run `npm run build` and `npm test`.
 

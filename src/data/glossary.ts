@@ -2,7 +2,7 @@
  * The vocabulary the course assumes.
  *
  * Words like userland, POSIX, GNU and BSD were being used in module one and
- * never defined anywhere — including in a "best practice" that told the reader
+ * never defined anywhere, including in a "best practice" that told the reader
  * to keep kernel, userland and distribution straight in their vocabulary, a
  * sentence that is useless if one of the three words has never been explained.
  *
@@ -61,7 +61,7 @@ export const glossary: GlossaryEntry[] = [
     term: "system call",
     aka: ["syscall", "system calls", "syscalls"],
     definition:
-      "The way a normal program asks the kernel to do something it is not allowed to do itself — open a file, send a packet, start a process. It is the only door between user space and kernel space, and there are only a few hundred of them.",
+      "The way a normal program asks the kernel to do something it is not allowed to do itself: open a file, send a packet, start a process. It is the only door between user space and kernel space, and there are only a few hundred of them.",
     why: "Reading a file looks like a function call in your code, but underneath it is a deliberate, guarded switch into the kernel.",
     topic: "architecture",
   },
@@ -76,9 +76,9 @@ export const glossary: GlossaryEntry[] = [
   {
     term: "GNU",
     definition:
-      "A project started in 1983 to build a complete Unix-like system that anyone could use, read, change and share. It produced most of the programs you type every day — bash, ls, cp, grep, gcc — but its own kernel was never finished.",
+      "A project started in 1983 to build a complete Unix-like system that anyone could use, read, change and share. It produced most of the programs you type every day (bash, ls, cp, grep, gcc), but its own kernel was never finished.",
     why:
-      "A recursive joke: GNU's Not Unix. Pronounced with a hard g. Because the GNU kernel never shipped and the Linux kernel had no programs to run, the two were combined in the early 1990s — which is why some people insist the system is properly called GNU/Linux.",
+      "A recursive joke: GNU's Not Unix. Pronounced with a hard g. Because the GNU kernel never shipped and the Linux kernel had no programs to run, the two were combined in the early 1990s, which is why some people insist the system is properly called GNU/Linux.",
     topic: "kernel-and-gnu",
   },
   {
@@ -86,13 +86,13 @@ export const glossary: GlossaryEntry[] = [
     definition:
       "Berkeley Software Distribution: a version of Unix developed at the University of California, Berkeley, which grew into today's FreeBSD, OpenBSD and NetBSD. It is a separate family from Linux, not a Linux distribution.",
     why:
-      "It matters for two practical reasons. Its licence lets companies use the code in closed products, which is how macOS came to be built on BSD foundations. And its versions of common commands take different flags from the GNU ones — a reason a script written on Linux can fail on a Mac.",
+      "It matters for two practical reasons. Its licence lets companies use the code in closed products, which is how macOS came to be built on BSD foundations. And its versions of common commands take different flags from the GNU ones. A reason a script written on Linux can fail on a Mac.",
     topic: "linux-vs-unix",
   },
   {
     term: "Unix",
     definition:
-      "The operating system built at Bell Labs in 1969 whose design — files, processes, small composable tools, a shell to join them — nearly every later system copied. Linux contains none of its code but follows its design.",
+      "The operating system built at Bell Labs in 1969 whose design (files, processes, small composable tools, a shell to join them) nearly every later system copied. Linux contains none of its code but follows its design.",
     topic: "linux-vs-unix",
   },
   {
@@ -119,7 +119,7 @@ export const glossary: GlossaryEntry[] = [
   {
     term: "terminal",
     definition:
-      "The window that gives you a keyboard and a screen for text. It does not understand any commands itself — it just passes your keystrokes to the shell and prints back what comes out.",
+      "The window that gives you a keyboard and a screen for text. It does not understand any commands itself. It just passes your keystrokes to the shell and prints back what comes out.",
     topic: "terminal-shell",
   },
   {
@@ -135,7 +135,7 @@ export const glossary: GlossaryEntry[] = [
     term: "daemon",
     aka: ["daemons"],
     definition:
-      "A program that runs in the background with no terminal attached, waiting to do a job — serve web pages, accept logins, write logs. Names traditionally end in d: sshd, systemd, crond.",
+      "A program that runs in the background with no terminal attached, waiting to do a job: serve web pages, accept logins, write logs. Names traditionally end in d: sshd, systemd, crond.",
     why:
       "From the Greek daemon, a helpful spirit working unseen, not the demon of religion. Chosen at MIT in the 1960s, and the pun stuck.",
     topic: "process-model",
@@ -149,14 +149,14 @@ export const glossary: GlossaryEntry[] = [
   {
     term: "PID",
     definition:
-      "Process ID: the number the kernel gives each running process so it can be referred to — to check on it, or to stop it. Numbers are reused after a process exits.",
+      "Process ID: the number the kernel gives each running process so it can be referred to, to check on it, or to stop it. Numbers are reused after a process exits.",
     topic: "process-model",
   },
   {
     term: "file descriptor",
     aka: ["file descriptors"],
     definition:
-      "A small number a process uses to refer to something it has open — a file, a pipe, a network connection. Every process starts with three: 0 for input, 1 for normal output, 2 for errors.",
+      "A small number a process uses to refer to something it has open. A file, a pipe, a network connection. Every process starts with three: 0 for input, 1 for normal output, 2 for errors.",
     why: "This is why redirecting errors is written 2> — the 2 is the descriptor number, not an arbitrary symbol.",
     topic: "pipes-redirection",
   },
@@ -172,7 +172,7 @@ export const glossary: GlossaryEntry[] = [
   {
     term: "FHS",
     definition:
-      "Filesystem Hierarchy Standard: the agreement on what belongs in each top-level directory — programs in /usr/bin, configuration in /etc, logs in /var/log. It is why you can find your way around a machine you have never seen.",
+      "Filesystem Hierarchy Standard: the agreement on what belongs in each top-level directory, programs in /usr/bin, configuration in /etc, logs in /var/log. It is why you can find your way around a machine you have never seen.",
     topic: "directory-map",
   },
   {
@@ -198,7 +198,7 @@ export const glossary: GlossaryEntry[] = [
     term: "environment variable",
     aka: ["environment variables"],
     definition:
-      "A named value handed to a program when it starts, used to tell it something without passing an argument — where to find things, what language to print in, which editor to open.",
+      "A named value handed to a program when it starts, used to tell it something without passing an argument, where to find things, what language to print in, which editor to open.",
     topic: "env-and-path",
   },
   {
@@ -212,14 +212,14 @@ export const glossary: GlossaryEntry[] = [
     term: "standard input",
     aka: ["stdin"],
     definition:
-      "Where a command reads from when you do not name a file — normally your keyboard, or whatever a pipe feeds it.",
+      "Where a command reads from when you do not name a file: normally your keyboard, or whatever a pipe feeds it.",
     topic: "pipes-redirection",
   },
   {
     term: "standard output",
     aka: ["stdout"],
     definition:
-      "Where a command writes its normal results — normally the screen, unless redirected to a file or piped into another command.",
+      "Where a command writes its normal results: normally the screen, unless redirected to a file or piped into another command.",
     topic: "pipes-redirection",
   },
   {
@@ -282,7 +282,7 @@ export const glossary: GlossaryEntry[] = [
     term: "free software",
     aka: ["open source", "FOSS"],
     definition:
-      "Software you are free to run, read, change and share. Free refers to that freedom, not to price — most of it can also be sold.",
+      "Software you are free to run, read, change and share. Free refers to that freedom, not to price. Most of it can also be sold.",
     why: "The two names describe the same licences; they differ in emphasis, which is why you see both.",
     topic: "kernel-and-gnu",
   },

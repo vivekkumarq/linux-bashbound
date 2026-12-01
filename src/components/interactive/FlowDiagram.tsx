@@ -53,12 +53,12 @@ export function FlowDiagram({ id }: { id: keyof typeof flows | string }) {
   }
 
   return (
-    <section className="flow" aria-label={flow.title}>
-      <header className="flow-head">
+    <section className="hood" aria-label={flow.title}>
+      <header className="hood-head">
         <div>
           <p className="kicker">Under the hood</p>
           <h3>{flow.title}</h3>
-          <p className="muted flow-intro">{flow.intro}</p>
+          <p className="muted hood-intro">{flow.intro}</p>
         </div>
         {!reduced ? (
           <button
@@ -78,7 +78,7 @@ export function FlowDiagram({ id }: { id: keyof typeof flows | string }) {
         ) : null}
       </header>
 
-      <div className="flow-rail" role="tablist" aria-orientation="horizontal" onKeyDown={onKeyDown}>
+      <div className="hood-rail" role="tablist" aria-orientation="horizontal" onKeyDown={onKeyDown}>
         {flow.steps.map((s, i) => (
           <button
             key={s.id}
@@ -91,21 +91,21 @@ export function FlowDiagram({ id }: { id: keyof typeof flows | string }) {
             aria-selected={i === active}
             aria-controls={`flow-${flow.id}-panel`}
             tabIndex={i === active ? 0 : -1}
-            className={`flow-step${i === active ? " is-active" : ""}${i < active ? " is-past" : ""}`}
+            className={`hood-step${i === active ? " is-active" : ""}${i < active ? " is-past" : ""}`}
             onClick={() => {
               setPlaying(false);
               setActive(i);
             }}
           >
-            <span className="flow-step-index">{i + 1}</span>
-            <span className="flow-step-label">{s.label}</span>
-            <span className="flow-step-caption">{s.caption}</span>
+            <span className="hood-step-index">{i + 1}</span>
+            <span className="hood-step-label">{s.label}</span>
+            <span className="hood-step-caption">{s.caption}</span>
           </button>
         ))}
       </div>
 
       <div
-        className="flow-panel"
+        className="hood-panel"
         id={`flow-${flow.id}-panel`}
         role="tabpanel"
         aria-labelledby={`flow-${flow.id}-tab-${step.id}`}
@@ -116,7 +116,7 @@ export function FlowDiagram({ id }: { id: keyof typeof flows | string }) {
         {step.code ? <CodeBlock code={step.code} onTry={(code) => pal.openBash(extractRunnable(code))} /> : null}
       </div>
 
-      <p className="flow-takeaway">
+      <p className="hood-takeaway">
         <strong>The point. </strong>
         {flow.takeaway}
       </p>

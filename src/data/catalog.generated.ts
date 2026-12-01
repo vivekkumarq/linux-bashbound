@@ -7,7 +7,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "what-is-linux",
     "title": "What is Linux?",
-    "summary": "Linux itself is only the kernel — the part that drives the hardware. A usable system is that kernel plus everything around it: the shell, the commands, the libraries, packaged together as a distribution.",
+    "summary": "Linux itself is only the kernel: the part that drives the hardware. A usable system is that kernel plus everything around it: the shell, the commands, the libraries, packaged together as a distribution.",
     "difficulty": "Beginner",
     "minutes": 30,
     "level": 0,
@@ -250,7 +250,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "practical-scripts",
     "title": "Practical Bash scripts",
-    "summary": "Backup, log grep, disk check, service check, file organizer — patterns you can adapt.",
+    "summary": "Backup, log grep, disk check, service check, file organizer, patterns you can adapt.",
     "difficulty": "Intermediate",
     "minutes": 32,
     "level": 7,
@@ -331,7 +331,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "namespaces-cgroups",
     "title": "Namespaces, cgroups, and containers",
-    "summary": "Containers are processes with isolated namespaces and limited cgroups — not a second kernel.",
+    "summary": "Containers are processes with isolated namespaces and limited cgroups, not a second kernel.",
     "difficulty": "Advanced",
     "minutes": 34,
     "level": 13,

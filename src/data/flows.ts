@@ -21,7 +21,7 @@ export interface Flow {
   title: string;
   intro: string;
   steps: FlowStep[];
-  /** Shown under the diagram — the point the flow is making. */
+  /** Shown under the diagram: the point the flow is making. */
   takeaway: string;
 }
 
@@ -46,7 +46,7 @@ export const flows: Record<string, Flow> = {
         label: "Bash",
         caption: "parse, expand, resolve",
         detail:
-          "The shell splits the line into words, applies expansions (globs, variables, quotes), then looks for the program. It checks builtins and aliases first, then walks PATH directory by directory. Failure here is “command not found” — the kernel was never involved.",
+          "The shell splits the line into words, applies expansions (globs, variables, quotes), then looks for the program. It checks builtins and aliases first, then walks PATH directory by directory. Failure here is “command not found”. The kernel was never involved.",
         code: "type -a ls",
       },
       {
@@ -54,7 +54,7 @@ export const flows: Record<string, Flow> = {
         label: "fork + execve",
         caption: "become the program",
         detail:
-          "Bash clones itself with fork(), and the child calls execve() to replace its memory image with /usr/bin/ls. The parent shell waits. This is why a command cannot change your shell's working directory — it is a different process.",
+          "Bash clones itself with fork(), and the child calls execve() to replace its memory image with /usr/bin/ls. The parent shell waits. This is why a command cannot change your shell's working directory. It is a different process.",
         code: "strace -f -e trace=execve ls",
       },
       {
@@ -70,7 +70,7 @@ export const flows: Record<string, Flow> = {
         label: "Kernel VFS",
         caption: "permission check, dispatch",
         detail:
-          "The virtual filesystem layer checks your credentials against the directory's mode bits — this is where “Permission denied” is decided — then dispatches to the specific filesystem driver (ext4, XFS, Btrfs, overlayfs).",
+          "The virtual filesystem layer checks your credentials against the directory's mode bits (this is where “Permission denied” is decided) then dispatches to the specific filesystem driver (ext4, XFS, Btrfs, overlayfs).",
       },
       {
         id: "storage",
@@ -97,7 +97,7 @@ export const flows: Record<string, Flow> = {
     intro:
       "A single request touches name resolution, routing, a TCP handshake, a TLS handshake and only then HTTP. Knowing the order tells you which tool to reach for.",
     takeaway:
-      "Work the layers in order. ping proves routing, dig proves resolution, `openssl s_client` proves TLS, curl proves HTTP — each one clears a layer so the next failure is unambiguous.",
+      "Work the layers in order. ping proves routing, dig proves resolution, `openssl s_client` proves TLS, curl proves HTTP, each one clears a layer so the next failure is unambiguous.",
     steps: [
       {
         id: "resolve",
@@ -120,7 +120,7 @@ export const flows: Record<string, Flow> = {
         label: "TCP handshake",
         caption: "SYN, SYN-ACK, ACK",
         detail:
-          "Three packets establish the connection. A hang here means a firewall is dropping (rather than rejecting) traffic; an immediate “connection refused” means the host answered with RST — it is reachable but nothing is listening on that port.",
+          "Three packets establish the connection. A hang here means a firewall is dropping (rather than rejecting) traffic; an immediate “connection refused” means the host answered with RST. It is reachable but nothing is listening on that port.",
         code: "ss -tan state syn-sent",
       },
       {
@@ -128,7 +128,7 @@ export const flows: Record<string, Flow> = {
         label: "TLS handshake",
         caption: "certificate, cipher, SNI",
         detail:
-          "The client sends the hostname in SNI, the server presents a certificate chain, and both agree a cipher. Certificate errors, clock skew and a missing intermediate all fail here — after TCP succeeded, which is why curl can report a TLS error on a port that is clearly open.",
+          "The client sends the hostname in SNI, the server presents a certificate chain, and both agree a cipher. Certificate errors, clock skew and a missing intermediate all fail here: after TCP succeeded, which is why curl can report a TLS error on a port that is clearly open.",
         code: "openssl s_client -connect example.com:443 -servername example.com",
       },
       {
@@ -136,7 +136,7 @@ export const flows: Record<string, Flow> = {
         label: "HTTP request",
         caption: "method, headers, body",
         detail:
-          "Only now does an HTTP verb travel. A 502 or 504 here is the server's own upstream problem, not a network one — the connection plainly worked or you would not have a status code at all.",
+          "Only now does an HTTP verb travel. A 502 or 504 here is the server's own upstream problem, not a network one. The connection plainly worked or you would not have a status code at all.",
         code: "curl -sS -o /dev/null -w '%{http_code} %{time_total}s\\n' https://example.com",
       },
     ],
@@ -148,7 +148,7 @@ export const flows: Record<string, Flow> = {
     intro:
       "Every process on the machine except PID 1 was created by this sequence, and every one of them ends by being collected by its parent.",
     takeaway:
-      "A zombie is not a running process — it is an exit status nobody has collected. The fix is always the parent, never a bigger signal.",
+      "A zombie is not a running process. It is an exit status nobody has collected. The fix is always the parent, never a bigger signal.",
     steps: [
       {
         id: "fork",
@@ -170,7 +170,7 @@ export const flows: Record<string, Flow> = {
         label: "Running",
         caption: "R, S, D, T",
         detail:
-          "R is runnable, S is an interruptible sleep (most idle processes), D is an uninterruptible sleep — usually blocked on storage, and the reason a process can ignore even SIGKILL — and T is stopped.",
+          "R is runnable, S is an interruptible sleep (most idle processes), D is an uninterruptible sleep (usually blocked on storage, and the reason a process can ignore even SIGKILL) and T is stopped.",
         code: "ps -eo pid,stat,comm | awk '$2 ~ /^D/'",
       },
       {
@@ -193,7 +193,7 @@ export const flows: Record<string, Flow> = {
         label: "wait()",
         caption: "parent reaps it",
         detail:
-          "The parent collects the status and the entry disappears. If the parent exited first, the child was re-parented to PID 1 (or the nearest subreaper), which reaps it automatically — that is why orphans are harmless and zombies are a bug in the parent.",
+          "The parent collects the status and the entry disappears. If the parent exited first, the child was re-parented to PID 1 (or the nearest subreaper), which reaps it automatically: that is why orphans are harmless and zombies are a bug in the parent.",
         code: "ps -eo pid,ppid,stat,comm | awk '$3 ~ /Z/'",
       },
     ],
@@ -205,7 +205,7 @@ export const flows: Record<string, Flow> = {
     intro:
       "A pipe is a kernel buffer with two ends. The shell builds the plumbing before any of the programs start running.",
     takeaway:
-      "Every stage starts at the same time and they run concurrently — a pipeline is not a sequence of completed steps, which is why `head` can stop a long-running producer early.",
+      "Every stage starts at the same time and they run concurrently. A pipeline is not a sequence of completed steps, which is why `head` can stop a long-running producer early.",
     steps: [
       {
         id: "pipe",
@@ -219,7 +219,7 @@ export const flows: Record<string, Flow> = {
         label: "dup2()",
         caption: "rewire stdout and stdin",
         detail:
-          "In each forked child the shell points fd 1 of the left-hand command at the write end and fd 0 of the right-hand command at the read end, then closes the originals. The programs themselves know nothing about pipes — they just read stdin and write stdout.",
+          "In each forked child the shell points fd 1 of the left-hand command at the write end and fd 0 of the right-hand command at the read end, then closes the originals. The programs themselves know nothing about pipes. They just read stdin and write stdout.",
       },
       {
         id: "run",

@@ -4,7 +4,7 @@ export const labs: Lab[] = [
   {
     id: "disk-full",
     title: "Disk usage 98%",
-    alert: "SERVER ALERT — / is 98% full on api-01",
+    alert: "SERVER ALERT, / is 98% full on api-01",
     symptom: "Deploys fail with 'No space left on device'. SSH still works.",
     goal: "Identify the mount, the directory, and a safe next action.",
     start: "choose-first",
@@ -56,7 +56,7 @@ export const labs: Lab[] = [
   {
     id: "high-cpu",
     title: "High CPU",
-    alert: "ALERT — CPU 95% on worker-07",
+    alert: "ALERT, CPU 95% on worker-07",
     symptom: "Latency is up. Load average is 18 on 4 vCPUs.",
     goal: "Separate CPU-bound from I/O-wait and identify the PID.",
     start: "first",
@@ -75,7 +75,7 @@ export const labs: Lab[] = [
         prompt: "r is 20, wa is 1%, us is 90%. Next?",
         options: [
           { id: "top", label: "ps -eo pid,pcpu,comm --sort=-pcpu | head", next: "done", note: "CPU-bound. Identify the process, then thread dumps or perf if it is yours." },
-          { id: "iostat", label: "iostat -xz 1 3", next: "done", note: "Not wrong, but wa is already low — CPU is the bottleneck." },
+          { id: "iostat", label: "iostat -xz 1 3", next: "done", note: "Not wrong, but wa is already low, CPU is the bottleneck." },
         ],
       },
       bad: {
@@ -85,7 +85,7 @@ export const labs: Lab[] = [
       },
       done: {
         id: "done",
-        prompt: "You have a PID and a bottleneck class. Mitigation is restart/scale/fix code — not random sysctl.",
+        prompt: "You have a PID and a bottleneck class. Mitigation is restart/scale/fix code, not random sysctl.",
         options: [],
       },
     },
@@ -104,7 +104,7 @@ export const labs: Lab[] = [
         prompt: "Where do you look?",
         options: [
           { id: "dmesg", label: "sudo dmesg -T | grep -i 'killed process'", next: "m", note: "Kernel truth." },
-          { id: "rm", label: "rm -rf /tmp", next: "m", note: "Unrelated unless /tmp was tmpfs filling memory — still look at dmesg first." },
+          { id: "rm", label: "rm -rf /tmp", next: "m", note: "Unrelated unless /tmp was tmpfs filling memory, still look at dmesg first." },
         ],
       },
       m: {
@@ -183,7 +183,7 @@ export const labs: Lab[] = [
         id: "q",
         prompt: "Listen is 127.0.0.1:5432. What is the issue?",
         options: [
-          { id: "bind", label: "The database is bound to loopback only", next: "r", note: "Remote clients cannot connect until listen_addresses and firewall are corrected — carefully." },
+          { id: "bind", label: "The database is bound to loopback only", next: "r", note: "Remote clients cannot connect until listen_addresses and firewall are corrected, carefully." },
           { id: "dns", label: "It must be DNS", next: "r", note: "You already have an IP. Bind address is the smoking gun." },
         ],
       },
@@ -325,7 +325,7 @@ export const labs: Lab[] = [
       },
       m: {
         id: "m",
-        prompt: "If this is a container, PID 1 may be the app — it must reap or use a tiny init.",
+        prompt: "If this is a container, PID 1 may be the app. It must reap or use a tiny init.",
         options: [],
       },
     },

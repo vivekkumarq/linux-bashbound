@@ -22,7 +22,7 @@ export const cheatSheets: CheatSheet[] = [
           { item: "cp -a src dest", meaning: "Archive copy (GNU)" },
           { item: "mv old new", meaning: "Rename/move" },
           { item: "mkdir -p a/b", meaning: "Parents, idempotent" },
-          { item: "rm -r dir", meaning: "Recursive delete — confirm path" },
+          { item: "rm -r dir", meaning: "Recursive delete, confirm path" },
           { item: "ln -s t l", meaning: "Symbolic link" },
         ],
       },
