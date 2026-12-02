@@ -55,7 +55,7 @@ export function HomePage() {
           <p className="kicker">Where you are</p>
           <h2>Your progress lives in this browser</h2>
           <p className="muted">
-            No account and no server — everything below is read from what you have actually done on this device, so a
+            No account and no server. Everything below is read from what you have actually done on this device, so a
             fresh visit honestly shows zeroes.
           </p>
           <div className="row" style={{ marginTop: 18 }}>
@@ -80,7 +80,7 @@ export function HomePage() {
             <dt>A path, not a pile</dt>
             <dd>
               Sixteen levels in dependency order. Every module states its prerequisites, its estimated time, and why it
-              exists — so you always know what comes next.
+              exists, so you always know what comes next.
             </dd>
           </div>
           <div>
@@ -104,7 +104,7 @@ export function HomePage() {
         <p className="kicker">Learning journey</p>
         <h2>Sixteen levels, one map</h2>
         <p className="muted">
-          Fundamentals through production Linux. Your progress fills the path as you go — stored in this browser, no
+          Fundamentals through production Linux. Your progress fills the path as you go. It is stored in this browser, with no
           account needed.
         </p>
 
@@ -219,7 +219,7 @@ export function HomePage() {
           </li>
         </ul>
         <p className="muted corpus-note">
-          Counted from the content itself at build time — not a marketing figure.
+          Counted from the content itself at build time, not a marketing figure.
         </p>
       </section>
 

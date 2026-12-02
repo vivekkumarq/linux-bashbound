@@ -125,7 +125,7 @@ export function CommandPalette() {
         ) : (
           <div className="palette-bash">
             <p className="muted" style={{ margin: "0 0 10px", fontSize: 13 }}>
-              Simulation Mode — a fake filesystem in this browser. Nothing runs on the host. Try{" "}
+              Simulation Mode: a fake filesystem in this browser. Nothing runs on the host. Try{" "}
               {SIMULATED.slice(0, 8).join(", ")}…
             </p>
             <div className="chip-row">

@@ -103,7 +103,7 @@ export function CommandsPage() {
           <ul>
             {current.flags.map((f) => (
               <li key={f.flag}>
-                <code>{f.flag}</code> — {f.meaning}
+                <code>{f.flag}</code>: {f.meaning}
               </li>
             ))}
           </ul>

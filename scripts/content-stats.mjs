@@ -91,7 +91,7 @@ writeFileSync(
     `- [Terminal sandbox](${SITE}/terminal): a simulated shell; nothing runs on the host\n\n` +
     `## Curriculum\n\n` +
     catalog.levels
-      .map((l) => `- [Level ${String(l.id).padStart(2, "0")} — ${l.title}](${SITE}/roadmap): ${l.summary}`)
+      .map((l) => `- [Level ${String(l.id).padStart(2, "0")}: ${l.title}](${SITE}/roadmap): ${l.summary}`)
       .join("\n") +
     `\n\n## Modules\n\n` +
     catalog.topics.map((t) => `- [${t.title}](${SITE}/learn/${t.slug}): ${t.summary}`).join("\n") +

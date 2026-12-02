@@ -18,7 +18,7 @@ export function LabsPage() {
     <div>
       <p className="kicker">Troubleshooting lab</p>
       <h1>Incident paths</h1>
-      <p className="muted">Choose the next command. There is a professional order of operations — not a single trivia answer.</p>
+      <p className="muted">Choose the next command. There is a professional order of operations, not a single trivia answer.</p>
       <div className="row">
         {labs.map((l) => (
           <Link
@@ -47,7 +47,7 @@ export function LabsPage() {
               <strong>
                 <code>{last.label}</code>
               </strong>{" "}
-              — {last.note}
+              {last.note}
             </p>
           ) : null}
         </div>

@@ -65,7 +65,7 @@ export default function App() {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      "/": "Linux BashBound — From First Command to System Mastery",
+      "/": "Linux BashBound: From First Command to System Mastery",
       "/roadmap": "Roadmap · Linux BashBound",
       "/learn": "Learn · Linux BashBound",
       "/commands": "Commands · Linux BashBound",

@@ -1581,7 +1581,7 @@ function commandQuestions(): InterviewQuestion[] {
         operatingSystem: os,
         tags: [cmd.name, "example"],
         type: "Command",
-        answer: `${cmd.examples[0].command} — ${cmd.examples[0].note}`,
+        answer: `${cmd.examples[0].command}: ${cmd.examples[0].note}`,
         explanation: cmd.realWorld,
         relatedTopics: ["bash-basics"],
         example: cmd.examples[0].command,

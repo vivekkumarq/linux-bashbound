@@ -17,7 +17,7 @@ export function NotFoundPage() {
         cat: {pathname}: No such file or directory
       </pre>
       <p className="muted">
-        That route does not exist. Nothing is broken — the address is just wrong, or the page moved.
+        That route does not exist. Nothing is broken. The address is just wrong, or the page moved.
       </p>
       <div className="row" style={{ marginTop: 20 }}>
         <Link className="btn btn-primary" to="/">

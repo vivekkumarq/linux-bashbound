@@ -394,7 +394,7 @@ function runBuiltin(
     case "help":
       return {
         output: [
-          "Simulation Mode — an in-browser lab. Nothing here runs on your machine.",
+          "Simulation Mode: an in-browser lab. Nothing here runs on your machine.",
           "",
           "  Files     ls cd pwd mkdir touch cat head tail stat file cp mv rm ln chmod du tree find",
           "  Text      grep sed cut tr sort uniq wc nl tac tee seq basename dirname",
@@ -408,7 +408,7 @@ function runBuiltin(
           "  Globs     ls *.txt",
           "  Tab       completes commands and paths",
           "",
-          "ps, df, free and uptime print fixed sample output — illustrations, not live readings.",
+          "ps, df, free and uptime print fixed sample output. These are illustrations, not live readings.",
           "Control flow, command substitution and && are not simulated; the Bash module covers those.",
           "Destructive paths such as / are refused.",
         ].join("\n"),
