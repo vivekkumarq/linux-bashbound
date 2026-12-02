@@ -161,7 +161,7 @@ export function Terminal({
         <span className="dot r" />
         <span className="dot y" />
         <span className="dot g" />
-        <span>student@bashbound — Simulation Mode</span>
+        <span>student@bashbound · Simulation Mode</span>
         <span style={{ marginLeft: "auto" }} className="badge">
           not a real shell
         </span>

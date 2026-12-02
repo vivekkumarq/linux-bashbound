@@ -31,7 +31,7 @@ const FILE_MEANING: Record<Bit, string> = {
 
 const DIR_MEANING: Record<Bit, string> = {
   r: "List the names inside the directory. Without x you can see names but not stat or open them.",
-  w: "Create, rename and delete entries inside the directory — this is what controls deletion.",
+  w: "Create, rename and delete entries inside the directory. This is what controls deletion.",
   x: "Traverse into the directory and access a known path through it. Also called the search bit.",
 };
 
@@ -46,7 +46,7 @@ const SPECIAL = [
     id: "setgid" as const,
     octal: 0o2000,
     label: "setgid",
-    body: "On an executable, run with the file's group. On a directory, new entries inherit the directory's group — the usual way to make a shared project folder work.",
+    body: "On an executable, run with the file's group. On a directory, new entries inherit the directory's group. This is the usual way to make a shared project folder work.",
   },
   {
     id: "sticky" as const,

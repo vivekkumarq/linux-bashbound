@@ -12,26 +12,26 @@
 
 ## Curriculum
 
-- [Level 00 — Linux Fundamentals](https://linuxbashbound.duckdns.org/roadmap): Operating systems, distributions, kernel vs user space, boot, and the filesystem map.
-- [Level 01 — Terminal & Shell](https://linuxbashbound.duckdns.org/roadmap): Terminal vs shell, prompts, arguments, PATH, quoting, history, and expansion.
-- [Level 02 — Filesystem](https://linuxbashbound.duckdns.org/roadmap): Inodes, links, descriptors, mount points, and the FHS directories you will live in.
-- [Level 03 — Users & Permissions](https://linuxbashbound.duckdns.org/roadmap): Users, groups, sudo, mode bits, umask, special bits, and ACLs.
-- [Level 04 — Processes](https://linuxbashbound.duckdns.org/roadmap): PID, fork/exec, jobs, signals, priorities, zombies, and daemons.
-- [Level 05 — Networking](https://linuxbashbound.duckdns.org/roadmap): IP, TCP/UDP, DNS, routing, SSH, and the commands you will use daily.
-- [Level 06 — Package Management](https://linuxbashbound.duckdns.org/roadmap): APT, DNF, Pacman, RPM/DEB, repositories, and dependencies.
-- [Level 07 — Bash Scripting](https://linuxbashbound.duckdns.org/roadmap): Variables, control flow, pipes, redirection, functions, and production scripts.
-- [Level 08 — System Administration](https://linuxbashbound.duckdns.org/roadmap): systemd, logs, timers, SSH configuration, hostname, and locale.
-- [Level 09 — Storage & Filesystems](https://linuxbashbound.duckdns.org/roadmap): GPT/MBR, ext4/XFS/Btrfs, LVM, fstab, and capacity tools.
-- [Level 10 — Security](https://linuxbashbound.duckdns.org/roadmap): SSH keys, firewalls, SELinux/AppArmor, audit, and hardening.
-- [Level 11 — Performance & Monitoring](https://linuxbashbound.duckdns.org/roadmap): Load average, memory, I/O, caching, swap, and the standard toolkit.
-- [Level 12 — Networking Internals](https://linuxbashbound.duckdns.org/roadmap): TCP handshake, sockets, routing lookups, and packet path on Linux.
-- [Level 13 — Advanced Linux](https://linuxbashbound.duckdns.org/roadmap): Namespaces, cgroups, capabilities, virtual memory, IPC, epoll.
-- [Level 14 — Unix & POSIX](https://linuxbashbound.duckdns.org/roadmap): Unix history, POSIX, BSD vs System V, and how macOS fits.
-- [Level 15 — Production Linux](https://linuxbashbound.duckdns.org/roadmap): DevOps-facing Linux: services, observability, incidents, and change control.
+- [Level 00: Linux Fundamentals](https://linuxbashbound.duckdns.org/roadmap): Operating systems, distributions, kernel vs user space, boot, and the filesystem map.
+- [Level 01: Terminal & Shell](https://linuxbashbound.duckdns.org/roadmap): Terminal vs shell, prompts, arguments, PATH, quoting, history, and expansion.
+- [Level 02: Filesystem](https://linuxbashbound.duckdns.org/roadmap): Inodes, links, descriptors, mount points, and the FHS directories you will live in.
+- [Level 03: Users & Permissions](https://linuxbashbound.duckdns.org/roadmap): Users, groups, sudo, mode bits, umask, special bits, and ACLs.
+- [Level 04: Processes](https://linuxbashbound.duckdns.org/roadmap): PID, fork/exec, jobs, signals, priorities, zombies, and daemons.
+- [Level 05: Networking](https://linuxbashbound.duckdns.org/roadmap): IP, TCP/UDP, DNS, routing, SSH, and the commands you will use daily.
+- [Level 06: Package Management](https://linuxbashbound.duckdns.org/roadmap): APT, DNF, Pacman, RPM/DEB, repositories, and dependencies.
+- [Level 07: Bash Scripting](https://linuxbashbound.duckdns.org/roadmap): Variables, control flow, pipes, redirection, functions, and production scripts.
+- [Level 08: System Administration](https://linuxbashbound.duckdns.org/roadmap): systemd, logs, timers, SSH configuration, hostname, and locale.
+- [Level 09: Storage & Filesystems](https://linuxbashbound.duckdns.org/roadmap): GPT/MBR, ext4/XFS/Btrfs, LVM, fstab, and capacity tools.
+- [Level 10: Security](https://linuxbashbound.duckdns.org/roadmap): SSH keys, firewalls, SELinux/AppArmor, audit, and hardening.
+- [Level 11: Performance & Monitoring](https://linuxbashbound.duckdns.org/roadmap): Load average, memory, I/O, caching, swap, and the standard toolkit.
+- [Level 12: Networking Internals](https://linuxbashbound.duckdns.org/roadmap): TCP handshake, sockets, routing lookups, and packet path on Linux.
+- [Level 13: Advanced Linux](https://linuxbashbound.duckdns.org/roadmap): Namespaces, cgroups, capabilities, virtual memory, IPC, epoll.
+- [Level 14: Unix & POSIX](https://linuxbashbound.duckdns.org/roadmap): Unix history, POSIX, BSD vs System V, and how macOS fits.
+- [Level 15: Production Linux](https://linuxbashbound.duckdns.org/roadmap): DevOps-facing Linux: services, observability, incidents, and change control.
 
 ## Modules
 
-- [What is Linux?](https://linuxbashbound.duckdns.org/learn/what-is-linux): Linux itself is only the kernel — the part that drives the hardware. A usable system is that kernel plus everything around it: the shell, the commands, the libraries, packaged together as a distribution.
+- [What is Linux?](https://linuxbashbound.duckdns.org/learn/what-is-linux): Linux itself is only the kernel: the part that drives the hardware. A usable system is that kernel plus everything around it: the shell, the commands, the libraries, packaged together as a distribution.
 - [Linux vs Unix](https://linuxbashbound.duckdns.org/learn/linux-vs-unix): Unix is the system built at Bell Labs in 1969 and the family that grew from it. Linux is a kernel written from scratch twenty years later that copied the design without using any of the code.
 - [Linux distributions](https://linuxbashbound.duckdns.org/learn/distributions): Pick a distro family and you pick a package format, release model, and default administration style.
 - [Kernel, GNU, and open source](https://linuxbashbound.duckdns.org/learn/kernel-and-gnu): The programs you type are not part of the kernel. Most of them came from a project called GNU, and the licence they carry is the reason you can read, change and redistribute the whole system.
@@ -58,7 +58,7 @@
 - [Package management](https://linuxbashbound.duckdns.org/learn/package-managers): Packages are signed bundles with metadata and dependencies, served from repositories.
 - [Bash scripting fundamentals](https://linuxbashbound.duckdns.org/learn/bash-scripting): Variables, tests, loops, functions, exit codes, and set -euo pipefail with its caveats.
 - [Pipes, redirection, and descriptors](https://linuxbashbound.duckdns.org/learn/pipes-redirection): stdin 0, stdout 1, stderr 2. Pipes connect stdout of one process to stdin of the next.
-- [Practical Bash scripts](https://linuxbashbound.duckdns.org/learn/practical-scripts): Backup, log grep, disk check, service check, file organizer — patterns you can adapt.
+- [Practical Bash scripts](https://linuxbashbound.duckdns.org/learn/practical-scripts): Backup, log grep, disk check, service check, file organizer, patterns you can adapt.
 - [systemd units and services](https://linuxbashbound.duckdns.org/learn/systemd): Units describe services, sockets, mounts, timers. systemctl is the control plane.
 - [Logs, cron, and timers](https://linuxbashbound.duckdns.org/learn/logs-and-jobs): journald is the systemd log. cron and systemd timers schedule work.
 - [Hostname, time, locale, SSH server](https://linuxbashbound.duckdns.org/learn/host-config): Identity of a machine: name, clock, language, and how admins log in.
@@ -67,7 +67,7 @@
 - [Linux security model](https://linuxbashbound.duckdns.org/learn/linux-security): Discretionary permissions, sudo, SSH, MAC (SELinux/AppArmor), firewalls, and least privilege.
 - [Performance and monitoring](https://linuxbashbound.duckdns.org/learn/performance-basics): Measure CPU, memory, disk, network before changing anything. Load average is a queue length.
 - [TCP internals and Linux sockets](https://linuxbashbound.duckdns.org/learn/tcp-and-sockets): Handshake, states, and how Linux represents connections as inodes/sockets.
-- [Namespaces, cgroups, and containers](https://linuxbashbound.duckdns.org/learn/namespaces-cgroups): Containers are processes with isolated namespaces and limited cgroups — not a second kernel.
+- [Namespaces, cgroups, and containers](https://linuxbashbound.duckdns.org/learn/namespaces-cgroups): Containers are processes with isolated namespaces and limited cgroups, not a second kernel.
 - [Virtual memory and IPC](https://linuxbashbound.duckdns.org/learn/memory-ipc): Each process has a virtual address space. The kernel maps pages. Processes talk via pipes, sockets, shm, signals.
 - [Unix history, POSIX, BSD, and macOS](https://linuxbashbound.duckdns.org/learn/unix-posix): POSIX is the portable contract. BSD and System V are historic Unix branches. macOS is Unix-certified with a BSD userland and a Mach/XNU kernel.
 - [Production Linux and DevOps practice](https://linuxbashbound.duckdns.org/learn/production-linux): Production means change control, observability, backups, least privilege, and reversible deploys.

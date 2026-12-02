@@ -32,8 +32,8 @@ export function GlossaryPage() {
       <p className="kicker">Reference</p>
       <h1>Glossary</h1>
       <p className="muted learn-lede">
-        The words the manuals and the interviewer will use. Several are historical accidents — nothing about{" "}
-        <em>daemon</em> or <em>tty</em> tells you what it means — so where the name is the obstacle, the entry says
+        The words the manuals and the interviewer will use. Several are historical accidents (nothing about{" "}
+        <em>daemon</em> or <em>tty</em> tells you what it means), so where the name is the obstacle, the entry says
         where it came from.
       </p>
 

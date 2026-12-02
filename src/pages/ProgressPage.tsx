@@ -36,7 +36,7 @@ export function ProgressPage() {
       <h2>Recommended next</h2>
       {rec ? (
         <Link className="card" to={`/learn/${rec.slug}`} style={{ display: "block" }}>
-          {rec.title} — {rec.summary}
+          {rec.title}: {rec.summary}
         </Link>
       ) : (
         <p>Beginner path complete. Open the roadmap for production topics.</p>
@@ -72,7 +72,7 @@ export function ProgressPage() {
             .reverse()
             .map((h) => (
               <li key={h.at}>
-                {new Date(h.at).toLocaleString()} — {h.category} {h.score}/{h.total}
+                {new Date(h.at).toLocaleString()} · {h.category} {h.score}/{h.total}
               </li>
             ))}
         </ul>

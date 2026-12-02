@@ -12,7 +12,7 @@ import {
 
 const STATUS_HINT: Record<LevelStatus, string> = {
   Locked: "Prerequisite levels are unfinished. Nothing stops you opening it anyway if you already know the material.",
-  Available: "Unlocked — nothing here depends on work you have not done.",
+  Available: "Unlocked: nothing here depends on work you have not done.",
   "In Progress": "Started. Pick up where you left off.",
   Completed: "Every module read. Practise and test to reach mastery.",
   Mastered: "Read, practised, quizzed and interviewed across every module.",
@@ -35,7 +35,7 @@ export function RoadmapPage() {
         <p className="kicker">Curriculum map</p>
         <h1>The sixteen levels</h1>
         <p className="muted">
-          Each level builds on the one before it. Nodes unlock as prerequisites are met — but nothing is locked away, so
+          Each level builds on the one before it. Nodes unlock as prerequisites are met, but nothing is locked away, so
           if you already know a level, skip it and the map catches up.
         </p>
 

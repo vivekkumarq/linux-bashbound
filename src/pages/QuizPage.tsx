@@ -325,7 +325,7 @@ export function QuizPage() {
       {picked !== null ? (
         <div className="quiz-explain">
           <p className={picked === question.correctIndex ? "quiz-verdict ok" : "quiz-verdict no"}>
-            {picked === question.correctIndex ? "Correct" : `Not quite — ${question.answer}`}
+            {picked === question.correctIndex ? "Correct" : `Not quite. ${question.answer}`}
           </p>
           <p className="muted">{question.explanation}</p>
           <button className="btn btn-primary" onClick={next}>

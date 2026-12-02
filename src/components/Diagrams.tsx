@@ -69,7 +69,7 @@ export function PermDiagram() {
         ))}
       </div>
       <p style={{ marginTop: 12 }}>{explain[sel]}</p>
-      <p className="muted">owner | group | others — each triplet is rwx as bits 4 2 1 (7=rwx).</p>
+      <p className="muted">owner | group | others. Each triplet is rwx as bits 4 2 1 (7=rwx).</p>
     </div>
   );
 }

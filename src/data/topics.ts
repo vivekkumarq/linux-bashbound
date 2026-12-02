@@ -87,7 +87,7 @@ const baseTopics: Topic[] = [
         id: "linux-kernel",
         title: "The Linux kernel",
         simple:
-          "The kernel is the one program with real power over the machine. It is loaded at boot and runs until shutdown, and it alone may command the hardware directly. Everything else (your shell, your browser, the login screen) run with restricted privilege and has to ask it for anything real. The things it does are the things no program can be trusted to do for itself: deciding which process gets the processor next, handing out and reclaiming memory, reading and writing disks, moving network packets. Linux is one such kernel, and it is specifically this program that the name refers to.",
+          "The kernel is the one program with real power over the machine. It is loaded at boot and runs until shutdown, and it alone may command the hardware directly. Everything else (your shell, your browser, the login screen) runs with restricted privilege and has to ask it for anything real. The things it does are the things no program can be trusted to do for itself: deciding which process gets the processor next, handing out and reclaiming memory, reading and writing disks, moving network packets. Linux is one such kernel, and it is specifically this program that the name refers to.",
         technical: "Linux is a monolithic kernel with loadable modules. It implements process scheduling, virtual memory, filesystems, networking stacks, and drivers. It is licensed under GPLv2-only.",
         analogy: "If user programs are cars, the kernel is the road network and traffic law. You travel by calling well-known intersections (system calls).",
         example: {

@@ -157,7 +157,7 @@ export const glossary: GlossaryEntry[] = [
     aka: ["file descriptors"],
     definition:
       "A small number a process uses to refer to something it has open. A file, a pipe, a network connection. Every process starts with three: 0 for input, 1 for normal output, 2 for errors.",
-    why: "This is why redirecting errors is written 2> — the 2 is the descriptor number, not an arbitrary symbol.",
+    why: "This is why redirecting errors is written 2>: the 2 is the descriptor number, not an arbitrary symbol.",
     topic: "pipes-redirection",
   },
   {

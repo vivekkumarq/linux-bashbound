@@ -30,7 +30,7 @@ export function FilesystemTree() {
         <p className="kicker">Interactive</p>
         <h3>The Linux tree</h3>
         <p className="muted">
-          One tree, no drive letters. Pick a directory to see what belongs in it — and what does not.
+          One tree, no drive letters. Pick a directory to see what belongs in it, and what does not.
         </p>
       </header>
 
