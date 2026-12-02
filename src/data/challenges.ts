@@ -8,7 +8,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["find", "disk"],
     hints: ["find -xdev or -x", "-type f -size +100M"],
-    approach: "Scope to one filesystem, restrict to files, size filter, print paths only first.",
+    approach: "Stay on one filesystem, look only at normal files, filter by size, and print the paths before doing anything else.",
     solution: "find /var -xdev -type f -size +100M -print",
   },
   {
@@ -18,7 +18,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["ps", "top"],
     hints: ["ps with sort", "or top -b -n 1"],
-    approach: "Take a snapshot; do not parse interactively in scripts.",
+    approach: "Take a one-off snapshot. Do not try to read interactive tools like top from a script.",
     solution: "ps -eo pid,pcpu,comm --sort=-pcpu | head",
   },
   {
@@ -28,7 +28,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["grep"],
     hints: ["grep -n"],
-    approach: "Fixed string vs regex: -F if the pattern is literal.",
+    approach: "If the pattern is plain text rather than a regex, use -F to match it as a fixed string.",
     solution: "grep -n ERROR app.log",
   },
   {
@@ -38,7 +38,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["find"],
     hints: ["-mtime -1 or -newermt"],
-    approach: "-mtime uses 24h blocks; GNU -newermt is more precise.",
+    approach: "-mtime counts in whole 24-hour blocks. GNU's -newermt lets you give an exact time.",
     solution: "find . -type f -mtime -1",
   },
   {
@@ -48,7 +48,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["tar"],
     hints: ["-C to change directory", "-czf"],
-    approach: "Avoid absolute paths so restores unpack locally.",
+    approach: "Avoid absolute paths in the archive, so a restore unpacks into the current folder.",
     solution: "tar -czf project.tar.gz -C project .",
   },
   {
@@ -58,7 +58,7 @@ export const challenges: Challenge[] = [
     difficulty: "Intermediate",
     tags: ["ss"],
     hints: ["ss -tulpn", "root for other users' processes"],
-    approach: "Prefer ss over netstat on modern Linux.",
+    approach: "On modern Linux, use ss rather than netstat.",
     solution: "ss -tulpn",
   },
   {
@@ -68,7 +68,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["df"],
     hints: ["df -hT", "df -i"],
-    approach: "Always pair blocks and inodes on create-file failures.",
+    approach: "When creating a file fails, always check both free space and free inodes.",
     solution: "df -hT && df -i",
   },
   {
@@ -78,7 +78,7 @@ export const challenges: Challenge[] = [
     difficulty: "Intermediate",
     tags: ["du"],
     hints: ["du -xhd1", "sort -h"],
-    approach: "-x stays on one filesystem so bind mounts do not distort.",
+    approach: "-x stays on one filesystem, so bind mounts do not throw the numbers off.",
     solution: "du -xhd1 /var | sort -h",
   },
   {
@@ -108,7 +108,7 @@ export const challenges: Challenge[] = [
     difficulty: "Intermediate",
     tags: ["lsof"],
     hints: ["lsof path"],
-    approach: "Need permissions to see other users' fds.",
+    approach: "You need enough permissions to see other users' open files.",
     solution: "sudo lsof /var/log/app.log",
   },
   {
@@ -118,7 +118,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["sed"],
     hints: ["s/foo/bar/g"],
-    approach: "Do not use -i until you have a backup.",
+    approach: "Do not use -i to edit in place until you have a backup.",
     solution: "sed 's/foo/bar/g'",
   },
   {
@@ -128,7 +128,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["cut", "awk"],
     hints: ["cut -d: -f3"],
-    approach: "awk -F: '{print $3}' is equivalent.",
+    approach: "awk -F: '{print $3}' does the same job.",
     solution: "cut -d: -f3 /etc/passwd",
   },
   {
@@ -138,7 +138,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["find"],
     hints: ["-print first", "never start with -delete"],
-    approach: "Print, review, then -delete or -exec rm.",
+    approach: "Print the list first, check it, then use -delete or -exec rm.",
     solution: "find . -name '*.tmp' -print",
   },
   {
@@ -148,7 +148,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["ping"],
     hints: ["-c 4"],
-    approach: "Success is ICMP, not application health.",
+    approach: "A reply only proves ICMP works, not that the application is healthy.",
     solution: "ping -c 4 1.1.1.1",
   },
   {
@@ -168,7 +168,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["curl"],
     hints: ["-I", "-L if redirects"],
-    approach: "-I uses HEAD; some servers dislike HEAD, then curl -sI or -D -.",
+    approach: "-I sends a HEAD request. Some servers handle HEAD badly, so try curl -s -D - instead.",
     solution: "curl -sI https://example.com",
   },
   {
@@ -188,7 +188,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["uname"],
     hints: ["uname -r"],
-    approach: "Needed for modules path /lib/modules/$(uname -r).",
+    approach: "You need it to find the modules folder, /lib/modules/$(uname -r).",
     solution: "uname -r",
   },
   {
@@ -198,7 +198,7 @@ export const challenges: Challenge[] = [
     difficulty: "Intermediate",
     tags: ["free"],
     hints: ["available"],
-    approach: "Do not panic at 'used' including cache.",
+    approach: "Do not panic when 'used' is high. It includes cache.",
     solution: "free -h   # read available",
   },
   {
@@ -208,7 +208,7 @@ export const challenges: Challenge[] = [
     difficulty: "Intermediate",
     tags: ["vmstat"],
     hints: ["vmstat 1 5", "since boot"],
-    approach: "First line is averages since boot.",
+    approach: "The first line shows averages since boot.",
     solution: "vmstat 1 5",
   },
   {
@@ -258,7 +258,7 @@ export const challenges: Challenge[] = [
     difficulty: "Intermediate",
     tags: ["ps"],
     hints: ["ps --forest"],
-    approach: "pstree is an alternative if installed.",
+    approach: "pstree shows the same thing as a tree, if it is installed.",
     solution: "ps -ef --forest",
   },
   {
@@ -278,7 +278,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["stat"],
     hints: ["stat -c %i"],
-    approach: "BSD stat uses a different format language.",
+    approach: "BSD stat uses a different format language from GNU stat.",
     solution: "stat -c '%i' /etc/hostname",
   },
   {
@@ -288,7 +288,7 @@ export const challenges: Challenge[] = [
     difficulty: "Advanced",
     tags: ["find", "xargs"],
     hints: ["-print0", "xargs -0"],
-    approach: "Never xargs without -0 on arbitrary names.",
+    approach: "Never use xargs without -0 on file names that could contain anything.",
     solution: "find . -name '*.tmp' -print0 | xargs -0 echo rm --",
   },
   {
@@ -298,7 +298,7 @@ export const challenges: Challenge[] = [
     difficulty: "Beginner",
     tags: ["diff"],
     hints: ["diff -u"],
-    approach: "Unified diffs are the review standard.",
+    approach: "Unified diffs are the standard format for code review.",
     solution: "diff -u old.conf new.conf",
   },
 ];

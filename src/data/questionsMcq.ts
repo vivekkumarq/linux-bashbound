@@ -20,7 +20,7 @@ export const mcqExtra: Mcq[] = [
     ],
     category: "Commands",
     difficulty: "Intermediate",
-    explanation: "The shell keeps the last directory in $OLDPWD. `cd ..` goes up one level and a bare `cd` goes home.",
+    explanation: "The shell remembers the last folder in $OLDPWD. `cd ..` goes up one level, and `cd` on its own takes you home.",
     tags: ["cd", "navigation"],
     topic: "terminal-shell",
   },
@@ -36,7 +36,7 @@ export const mcqExtra: Mcq[] = [
     category: "Bash",
     difficulty: "Intermediate",
     explanation:
-      "PATH is searched left to right and the first match wins, which is why a directory early in PATH can shadow a system command. `type -a ls` shows every candidate.",
+      "PATH is searched from left to right and the first match wins, which is why a folder early in PATH can hide a system command. `type -a ls` shows every match.",
     tags: ["path", "resolution"],
     topic: "env-and-path",
   },
@@ -52,7 +52,7 @@ export const mcqExtra: Mcq[] = [
     category: "Bash",
     difficulty: "Intermediate",
     explanation:
-      "A plain assignment creates a shell variable. `export` marks it for the environment, which is what a forked child receives.",
+      "A plain assignment creates a shell variable. `export` marks it for the environment, which is what a new child process receives.",
     tags: ["export", "environment"],
     topic: "env-and-path",
   },
@@ -68,7 +68,7 @@ export const mcqExtra: Mcq[] = [
     category: "Bash",
     difficulty: "Beginner",
     explanation:
-      "Inside double quotes, variable and command substitution are still active. Inside single quotes nothing is special at all, not even a backslash.",
+      "Inside double quotes, variables and command substitution still work. Inside single quotes nothing is special at all, not even a backslash.",
     tags: ["quoting"],
     topic: "quoting-expansion",
   },
@@ -78,7 +78,7 @@ export const mcqExtra: Mcq[] = [
     choices: ["The current PID", "The exit status of the last command", "The last argument", "The script name"],
     category: "Bash",
     difficulty: "Beginner",
-    explanation: "0 means success and anything else is failure. `$$` is the PID and `$0` is the script name.",
+    explanation: "0 means success and anything else means failure. `$$` is the shell's PID and `$0` is the script's name.",
     tags: ["exit-status"],
     topic: "bash-scripting",
   },
@@ -94,7 +94,7 @@ export const mcqExtra: Mcq[] = [
     category: "Bash",
     difficulty: "Beginner",
     explanation:
-      "The kernel reads the leading #! and runs the named interpreter with the script as its argument. The file still needs the execute bit to be run directly.",
+      "The kernel reads the #! at the start and runs the named interpreter with the script as its argument. To run the file directly it still needs the execute bit.",
     tags: ["shebang", "scripts"],
     topic: "bash-scripting",
   },
@@ -110,7 +110,7 @@ export const mcqExtra: Mcq[] = [
     category: "Bash",
     difficulty: "Expert",
     explanation:
-      "A pipeline reports its last command's status, so `grep missing file | sort` succeeds under set -e. Add `set -o pipefail`. set -e also ignores failures in conditions and in commands followed by ||.",
+      "A pipeline reports the status of its last command, so `grep missing file | sort` succeeds even under set -e. Add `set -o pipefail`. set -e also ignores failures inside conditions and in commands followed by ||.",
     tags: ["set-e", "pipefail"],
     topic: "bash-scripting",
   },
@@ -125,7 +125,7 @@ export const mcqExtra: Mcq[] = [
     ],
     category: "Commands",
     difficulty: "Beginner",
-    explanation: "x extracts, z handles gzip, f names the file. Swap x for c to create and for t to list.",
+    explanation: "x extracts, z handles gzip and f names the file. Use c instead of x to create an archive, and t to list one.",
     tags: ["tar", "archive"],
     topic: "bash-basics",
   },
@@ -136,7 +136,7 @@ export const mcqExtra: Mcq[] = [
     category: "Commands",
     difficulty: "Beginner",
     explanation:
-      "`file` inspects magic bytes, so an extension cannot fool it. `stat` shows metadata, and `type` is about how the shell resolves a command name.",
+      "`file` looks at the magic bytes inside the file, so a misleading extension cannot fool it. `stat` shows details about the file, and `type` tells you how the shell finds a command name.",
     tags: ["file", "magic"],
     topic: "inodes-and-links",
   },
@@ -147,7 +147,7 @@ export const mcqExtra: Mcq[] = [
     category: "Filesystem",
     difficulty: "Beginner",
     explanation:
-      "Without -s you get a hard link. A symlink can cross filesystems and can dangle if its target disappears; a hard link can do neither.",
+      "Without -s you get a hard link. A symlink can point to another filesystem and can break if its target disappears. A hard link can do neither.",
     tags: ["ln", "symlink"],
     topic: "inodes-and-links",
   },
@@ -157,7 +157,7 @@ export const mcqExtra: Mcq[] = [
     choices: ["/var", "/etc", "/usr", "/opt"],
     category: "Filesystem",
     difficulty: "Beginner",
-    explanation: "/var is changing data, /usr is the installed system, /opt is self-contained add-on software.",
+    explanation: "/var holds data that changes, /usr holds the installed system, and /opt holds self-contained add-on software.",
     tags: ["fhs", "etc"],
     topic: "directory-map",
   },
@@ -173,7 +173,7 @@ export const mcqExtra: Mcq[] = [
     category: "Storage",
     difficulty: "Beginner",
     explanation:
-      "Logs, spools, caches and databases all live under /var. On servers it is often a separate filesystem so runaway logs cannot take the root filesystem down with them.",
+      "Logs, queues, caches and databases all live under /var. On servers it is often a separate filesystem, so runaway logs cannot fill up the root filesystem too.",
     tags: ["var", "disk-full"],
     topic: "directory-map",
   },
@@ -189,7 +189,7 @@ export const mcqExtra: Mcq[] = [
     category: "Permissions",
     difficulty: "Beginner",
     explanation:
-      "600 is rw-------. Only the first matching class applies, so being in the group does not fall back to the owner's permissions.",
+      "600 is rw-------. Only the first class that matches you is used, and being in the group does not give you the owner's permissions.",
     tags: ["chmod", "classes"],
     topic: "mode-bits",
   },
@@ -199,7 +199,7 @@ export const mcqExtra: Mcq[] = [
     choices: ["chmod", "chown", "chgrp", "umask"],
     category: "Permissions",
     difficulty: "Beginner",
-    explanation: "chmod changes mode bits, chgrp changes only the group, umask sets defaults for newly created files.",
+    explanation: "chmod changes the permission bits, chgrp changes only the group, and umask sets the defaults for new files.",
     tags: ["chown"],
     topic: "users-groups",
   },
@@ -215,7 +215,7 @@ export const mcqExtra: Mcq[] = [
     category: "Security",
     difficulty: "Intermediate",
     explanation:
-      "The real problem is almost always the wrong owner or group. 777 hides that and hands write access to any compromised process on the host.",
+      "The real problem is almost always the wrong owner or group. 777 hides that, and lets any hacked process on the machine write to your files.",
     tags: ["chmod", "web"],
     topic: "mode-bits",
   },
@@ -226,7 +226,7 @@ export const mcqExtra: Mcq[] = [
     category: "Security",
     difficulty: "Beginner",
     explanation:
-      "/etc/passwd is world-readable and holds account metadata. The x in its password field means the hash lives in /etc/shadow, which is root-only.",
+      "/etc/passwd can be read by everyone and holds account details. The x in its password field means the hash is stored in /etc/shadow, which only root can read.",
     tags: ["shadow", "passwd"],
     topic: "users-groups",
   },
@@ -242,7 +242,7 @@ export const mcqExtra: Mcq[] = [
     category: "Security",
     difficulty: "Intermediate",
     explanation:
-      "Many programs need to map UIDs to names, so it must stay readable, which is exactly why the hashes moved out to /etc/shadow. It also lists system accounts such as www-data.",
+      "Many programs need to turn user ids into names, so it has to stay readable. That is exactly why the hashes were moved out to /etc/shadow. It also lists system accounts such as www-data.",
     tags: ["passwd", "uid"],
     topic: "users-groups",
   },
@@ -253,7 +253,7 @@ export const mcqExtra: Mcq[] = [
     category: "Processes",
     difficulty: "Intermediate",
     explanation:
-      "Range -20 (most favourable) to 19 (least), and only root may lower it. `ionice` is the separate control for I/O priority.",
+      "The range is -20 (gets the most CPU) to 19 (gets the least), and only root can lower it. `ionice` is the separate setting for disk priority.",
     tags: ["nice", "scheduling"],
     topic: "process-control",
   },
@@ -269,7 +269,7 @@ export const mcqExtra: Mcq[] = [
     category: "Processes",
     difficulty: "Intermediate",
     explanation:
-      "That is an orphan, and it is harmless: PID 1 reaps it when it finishes. A zombie is the opposite case: the child has exited and the parent has not collected its status.",
+      "That is an orphan, and it is harmless: PID 1 collects it when it finishes. A zombie is the opposite case, where the child has exited and the parent has not collected its status.",
     tags: ["orphan", "init"],
     topic: "process-control",
   },
@@ -280,7 +280,7 @@ export const mcqExtra: Mcq[] = [
     category: "Processes",
     difficulty: "Intermediate",
     explanation:
-      "`&` alone backgrounds the job but it still receives SIGHUP when the shell exits. nohup ignores that signal; on a server a systemd unit is the durable answer.",
+      "`&` on its own runs the job in the background, but it still gets SIGHUP when the shell exits. nohup ignores that signal. On a server, a systemd unit is the lasting answer.",
     tags: ["nohup", "sighup", "jobs"],
     topic: "jobs-signals",
   },
@@ -291,7 +291,7 @@ export const mcqExtra: Mcq[] = [
     category: "Processes",
     difficulty: "Beginner",
     explanation:
-      "SIGTERM (15) asks politely and can be handled, so the process can flush state and shut down. Reach for SIGKILL (9) only when that fails.",
+      "SIGTERM (15) asks politely and can be handled, so the process can save its state and shut down cleanly. Only use SIGKILL (9) when that fails.",
     tags: ["kill", "signals"],
     topic: "jobs-signals",
   },
@@ -318,7 +318,7 @@ export const mcqExtra: Mcq[] = [
     category: "Networking",
     difficulty: "Beginner",
     explanation:
-      "Loopback traffic never leaves the host. A service bound only to 127.0.0.1 is unreachable from other machines. A very common cause of a working local test and a failing remote one.",
+      "Loopback traffic never leaves the machine. A service listening only on 127.0.0.1 cannot be reached from other machines. This is a very common reason a test works locally but fails remotely.",
     tags: ["loopback", "binding"],
     topic: "net-fundamentals",
   },
@@ -334,7 +334,7 @@ export const mcqExtra: Mcq[] = [
     category: "Networking",
     difficulty: "Beginner",
     explanation:
-      "TCP adds handshakes, sequencing, retransmission and flow control. UDP has none of that, which is why DNS queries and live video prefer it.",
+      "TCP adds a handshake, numbering, resending of lost data and flow control. UDP has none of that, which is why DNS queries and live video often use it.",
     tags: ["tcp", "udp"],
     topic: "net-fundamentals",
   },
@@ -345,7 +345,7 @@ export const mcqExtra: Mcq[] = [
     category: "Networking",
     difficulty: "Intermediate",
     explanation:
-      "On systemd-resolved hosts it usually points at the local stub on 127.0.0.53 rather than a real upstream. /etc/nsswitch.conf decides the order of sources and /etc/hosts is the static override.",
+      "On machines using systemd-resolved, it usually points to the local resolver on 127.0.0.53 instead of a real upstream server. /etc/nsswitch.conf sets the order of sources, and /etc/hosts is the fixed local override.",
     tags: ["dns", "resolv.conf"],
     topic: "name-resolution",
   },
@@ -361,7 +361,7 @@ export const mcqExtra: Mcq[] = [
     category: "Security",
     difficulty: "Intermediate",
     explanation:
-      "A changed key triggers the host-key warning: expected after a rebuild, and a man-in-the-middle signal otherwise. Never clear the entry without establishing which it is.",
+      "A changed key triggers the host-key warning. That is expected after a server is rebuilt, but otherwise it can mean someone is intercepting the connection. Never delete the entry until you know which it is.",
     tags: ["ssh", "known_hosts"],
     topic: "remote-access",
   },
@@ -377,7 +377,7 @@ export const mcqExtra: Mcq[] = [
     category: "Security",
     difficulty: "Intermediate",
     explanation:
-      "Moving the port only reduces log noise. Key-only authentication removes brute force as an attack path entirely; pair it with PermitRootLogin no.",
+      "Changing the port only cuts down log noise. Allowing only key logins removes password guessing as a way in. Combine it with PermitRootLogin no.",
     tags: ["ssh", "hardening"],
     topic: "linux-security",
   },
@@ -393,7 +393,7 @@ export const mcqExtra: Mcq[] = [
     category: "System Administration",
     difficulty: "Beginner",
     explanation:
-      "enable creates the symlink that starts it at boot; start runs it now. `enable --now` does both, which is the usual interview follow-up.",
+      "enable creates the link that starts it at boot, and start runs it now. `enable --now` does both, which is the usual follow-up question in interviews.",
     tags: ["systemctl", "boot"],
     topic: "systemd",
   },
@@ -404,7 +404,7 @@ export const mcqExtra: Mcq[] = [
     category: "System Administration",
     difficulty: "Intermediate",
     explanation:
-      "systemd caches unit definitions. Without daemon-reload it restarts the service from the old definition, which looks exactly like your edit being ignored.",
+      "systemd keeps unit files in memory. Without daemon-reload it restarts the service using the old version, which looks exactly as if your edit was ignored.",
     tags: ["systemd", "units"],
     topic: "systemd",
   },
@@ -414,7 +414,7 @@ export const mcqExtra: Mcq[] = [
     choices: ["journalctl nginx", "journalctl -u nginx -b", "journalctl --service nginx", "journalctl -f nginx"],
     category: "System Administration",
     difficulty: "Intermediate",
-    explanation: "-u selects the unit, -b limits to this boot, -f follows. `-b -1` gives the previous boot.",
+    explanation: "-u picks the unit, -b limits it to this boot, and -f keeps following. `-b -1` shows the previous boot.",
     tags: ["journalctl", "logs"],
     topic: "logs-and-jobs",
   },
@@ -424,7 +424,7 @@ export const mcqExtra: Mcq[] = [
     choices: ["2 30 * * *", "30 2 * * *", "* * 2 30 *", "30 2 * * 0"],
     category: "System Administration",
     difficulty: "Intermediate",
-    explanation: "Fields are minute, hour, day-of-month, month, day-of-week. `30 2 * * 0` would restrict it to Sundays.",
+    explanation: "The fields are minute, hour, day of month, month and day of week. `30 2 * * 0` would limit it to Sundays only.",
     tags: ["cron", "scheduling"],
     topic: "logs-and-jobs",
   },
@@ -439,7 +439,7 @@ export const mcqExtra: Mcq[] = [
     ],
     category: "Storage",
     difficulty: "Beginner",
-    explanation: "`df` reports usage per mounted filesystem, `lsof` lists open files, `lvs` covers LVM specifically.",
+    explanation: "`df` shows usage for each mounted filesystem, `lsof` lists open files, and `lvs` is only about LVM.",
     tags: ["lsblk", "block-devices"],
     topic: "disks-partitions",
   },
@@ -455,7 +455,7 @@ export const mcqExtra: Mcq[] = [
     category: "Storage",
     difficulty: "Advanced",
     explanation:
-      "Physical volumes join a volume group and logical volumes are carved from it, so growing a filesystem does not require adjacent free space. Snapshots come along too.",
+      "Physical disks join a volume group, and logical volumes are cut from that group, so growing a filesystem does not need free space right next to it. You also get snapshots.",
     tags: ["lvm"],
     topic: "lvm-and-fstab",
   },
@@ -471,7 +471,7 @@ export const mcqExtra: Mcq[] = [
     category: "Troubleshooting",
     difficulty: "Advanced",
     explanation:
-      "Adding `nofail` to non-essential mounts avoids this. Verify a new entry with `mount -a` before rebooting: that is the check that catches it while it is still easy to fix.",
+      "Adding `nofail` to mounts the system can live without avoids this. Test a new entry with `mount -a` before rebooting, because that catches the mistake while it is still easy to fix.",
     tags: ["fstab", "boot"],
     topic: "lvm-and-fstab",
   },
@@ -482,7 +482,7 @@ export const mcqExtra: Mcq[] = [
     category: "Performance",
     difficulty: "Intermediate",
     explanation:
-      "iostat reports per-device throughput and utilisation. vmstat leans towards memory and CPU, and iotop attributes I/O to individual processes.",
+      "iostat shows throughput and how busy each disk is. vmstat focuses more on memory and CPU, and iotop shows which processes are doing the I/O.",
     tags: ["iostat", "disk-io"],
     topic: "performance-basics",
   },
@@ -493,7 +493,7 @@ export const mcqExtra: Mcq[] = [
     category: "Performance",
     difficulty: "Advanced",
     explanation:
-      "D is uninterruptible sleep, almost always waiting on I/O. Because Linux counts D-state tasks in load average, load can be high while every core is idle.",
+      "D means an uninterruptible wait, almost always on I/O. Linux counts D-state tasks in the load average, so load can be high while every CPU core sits idle.",
     tags: ["d-state", "load"],
     topic: "performance-basics",
   },
@@ -509,7 +509,7 @@ export const mcqExtra: Mcq[] = [
     category: "Troubleshooting",
     difficulty: "Advanced",
     explanation:
-      "Check `ulimit -n` and raise it in the systemd unit with LimitNOFILE. A login-shell ulimit does not apply to a service. Sockets count as descriptors, so connection-heavy services hit it first.",
+      "Check `ulimit -n` and raise the limit in the systemd unit with LimitNOFILE. A ulimit set in a login shell does not apply to a service. Sockets count as descriptors, so services with many connections hit it first.",
     tags: ["ulimit", "descriptors"],
     topic: "production-linux",
   },
@@ -525,7 +525,7 @@ export const mcqExtra: Mcq[] = [
     category: "Troubleshooting",
     difficulty: "Beginner",
     explanation:
-      "status gives the exit code and the last log lines; journalctl gives the rest. dmesg is for suspected kernel problems, and strace only once you know which process to watch.",
+      "status gives the exit code and the last few log lines, and journalctl gives the rest. dmesg is for suspected kernel problems, and strace is for once you know which process to watch.",
     tags: ["systemd", "triage"],
     topic: "systemd",
   },
@@ -541,7 +541,7 @@ export const mcqExtra: Mcq[] = [
     category: "Kernel",
     difficulty: "Advanced",
     explanation:
-      "cgroups meter CPU, memory, I/O and PIDs. Namespaces are the separate mechanism controlling visibility; a container uses both.",
+      "cgroups measure and limit CPU, memory, I/O and process counts. Namespaces are the separate feature that controls what a process can see, and a container uses both.",
     tags: ["cgroups", "containers"],
     topic: "namespaces-cgroups",
   },
@@ -552,7 +552,7 @@ export const mcqExtra: Mcq[] = [
     category: "Kernel",
     difficulty: "Advanced",
     explanation:
-      "Mount governs the filesystem view, PID the process numbering, UTS the hostname. Each is a separate kernel feature you can use on its own with `unshare`.",
+      "The mount namespace controls the filesystem view, PID the process numbers and UTS the hostname. Each is a separate kernel feature you can try on its own with `unshare`.",
     tags: ["namespaces", "network"],
     topic: "namespaces-cgroups",
   },
@@ -568,7 +568,7 @@ export const mcqExtra: Mcq[] = [
     category: "Kernel",
     difficulty: "Advanced",
     explanation:
-      "This is why forking a large process is cheap, and why a fork followed immediately by exec costs almost nothing.",
+      "This is why forking a large process is cheap, and why a fork followed straight away by exec costs almost nothing.",
     tags: ["fork", "memory"],
     topic: "memory-ipc",
   },
@@ -579,7 +579,7 @@ export const mcqExtra: Mcq[] = [
     category: "Kernel",
     difficulty: "Expert",
     explanation:
-      "Shared memory avoids copying through the kernel, but you must supply your own synchronisation, usually semaphores. Signals carry no data at all.",
+      "Shared memory avoids copying data through the kernel, but you have to handle the coordination yourself, usually with semaphores. Signals carry no data at all.",
     tags: ["ipc", "shared-memory"],
     topic: "memory-ipc",
   },
@@ -595,7 +595,7 @@ export const mcqExtra: Mcq[] = [
     category: "Unix",
     difficulty: "Intermediate",
     explanation:
-      "On Debian and Ubuntu /bin/sh is dash. Bash-only syntax such as [[ ]] or arrays fails there. A classic cause of a script that works by hand and breaks in a package hook.",
+      "On Debian and Ubuntu, /bin/sh is dash. Bash-only syntax such as [[ ]] or arrays fails there. A classic reason a script works when you run it by hand but breaks inside a package hook.",
     tags: ["posix", "sh", "dash"],
     topic: "unix-posix",
   },
@@ -611,7 +611,7 @@ export const mcqExtra: Mcq[] = [
     category: "Unix",
     difficulty: "Advanced",
     explanation:
-      "Linux is a kernel that distributions assemble into a system; FreeBSD and OpenBSD ship a complete base system from a single tree. The licences differ too: copyleft GPL versus permissive BSD.",
+      "Linux is a kernel that distributions build a system around. FreeBSD and OpenBSD ship a complete base system from a single source tree. The licences differ too: the GPL requires sharing changes, while the BSD licence does not.",
     tags: ["bsd", "licensing"],
     topic: "linux-vs-unix",
   },
@@ -627,7 +627,7 @@ export const mcqExtra: Mcq[] = [
     category: "DevOps/Linux",
     difficulty: "Intermediate",
     explanation:
-      "A container is a process tree, not a machine. If the command daemonises or simply returns, the container is done. Run the service in the foreground.",
+      "A container is a group of processes, not a machine. If the command moves itself into the background or simply finishes, the container stops. Run the service in the foreground.",
     tags: ["containers", "pid1"],
     topic: "production-linux",
   },
@@ -643,7 +643,7 @@ export const mcqExtra: Mcq[] = [
     category: "Permissions",
     difficulty: "Advanced",
     explanation:
-      "It is a mask of bits to clear, not to set. Files start from 666 and directories from 777, which is why no regular file is ever created executable by default.",
+      "It is a list of bits to remove, not to add. Files start from 666 and folders from 777, which is why a normal file is never created executable by default.",
     tags: ["umask", "defaults"],
     topic: "mode-bits",
   },

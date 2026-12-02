@@ -86,7 +86,7 @@ export const glossary: GlossaryEntry[] = [
     definition:
       "Berkeley Software Distribution: a version of Unix developed at the University of California, Berkeley, which grew into today's FreeBSD, OpenBSD and NetBSD. It is a separate family from Linux, not a Linux distribution.",
     why:
-      "It matters for two practical reasons. Its licence lets companies use the code in closed products, which is how macOS came to be built on BSD foundations. And its versions of common commands take different flags from the GNU ones. A reason a script written on Linux can fail on a Mac.",
+      "It matters for two practical reasons. Its licence lets companies use the code in closed products, which is how macOS came to be built on BSD foundations. And its versions of common commands take different flags from the GNU ones, which is one reason a script written on Linux can fail on a Mac.",
     topic: "linux-vs-unix",
   },
   {
@@ -198,7 +198,7 @@ export const glossary: GlossaryEntry[] = [
     term: "environment variable",
     aka: ["environment variables"],
     definition:
-      "A named value handed to a program when it starts, used to tell it something without passing an argument, where to find things, what language to print in, which editor to open.",
+      "A named value handed to a program when it starts. It tells the program something without passing an argument, such as where to find things, which language to print in, or which editor to open.",
     topic: "env-and-path",
   },
   {
