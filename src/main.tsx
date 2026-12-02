@@ -19,6 +19,7 @@ import "./styles/dash.css";
 import "./styles/glossary.css";
 import "./styles/flow.css";
 import "./styles/mobile.css";
+import "./styles/sharp-text.css";
 import { HomePage } from "./pages/HomePage.tsx";
 
 // Restores the path that public/404.html stashed before GitHub Pages served
