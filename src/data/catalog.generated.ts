@@ -7,7 +7,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "what-is-linux",
     "title": "What is Linux?",
-    "summary": "Linux itself is only the kernel: the part that drives the hardware. A usable system is that kernel plus everything around it: the shell, the commands, the libraries, packaged together as a distribution.",
+    "summary": "Strictly speaking, Linux is only the kernel, the part that talks to the hardware. A system you can actually use is that kernel plus everything around it (the shell, the commands, the libraries), packed together as a distribution.",
     "difficulty": "Beginner",
     "minutes": 30,
     "level": 0,
@@ -16,7 +16,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "linux-vs-unix",
     "title": "Linux vs Unix",
-    "summary": "Unix is the system built at Bell Labs in 1969 and the family that grew from it. Linux is a kernel written from scratch twenty years later that copied the design without using any of the code.",
+    "summary": "Unix is the system built at Bell Labs in 1969, and the family of systems that grew from it. Linux is a kernel written from scratch about twenty years later. It copied the design but none of the code.",
     "difficulty": "Beginner",
     "minutes": 28,
     "level": 0,
@@ -25,7 +25,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "distributions",
     "title": "Linux distributions",
-    "summary": "Pick a distro family and you pick a package format, release model, and default administration style.",
+    "summary": "When you pick a distribution family, you also pick a package format, a release style and a default way of running the system.",
     "difficulty": "Beginner",
     "minutes": 26,
     "level": 0,
@@ -34,7 +34,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "kernel-and-gnu",
     "title": "Kernel, GNU, and open source",
-    "summary": "The programs you type are not part of the kernel. Most of them came from a project called GNU, and the licence they carry is the reason you can read, change and redistribute the whole system.",
+    "summary": "The programs you type are not part of the kernel. Most of them came from a project called GNU, and their licence is the reason you are allowed to read, change and share the whole system.",
     "difficulty": "Beginner",
     "minutes": 27,
     "level": 0,
@@ -43,7 +43,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "architecture",
     "title": "Linux architecture",
-    "summary": "Applications talk to the kernel through system calls. The kernel talks to hardware. The shell is just another user program.",
+    "summary": "Applications talk to the kernel through system calls, and the kernel talks to the hardware. The shell is just another user program.",
     "difficulty": "Beginner",
     "minutes": 32,
     "level": 0,
@@ -52,7 +52,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "boot-and-init",
     "title": "Boot process and init",
-    "summary": "Firmware loads a bootloader, the bootloader loads the kernel, the kernel starts PID 1 (usually systemd).",
+    "summary": "The firmware loads a bootloader, the bootloader loads the kernel, and the kernel starts PID 1, which is usually systemd.",
     "difficulty": "Intermediate",
     "minutes": 34,
     "level": 0,
@@ -61,7 +61,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "directory-map",
     "title": "Directory structure (FHS)",
-    "summary": "Linux paths are a contract: /etc is config, /var is variable data, /usr is shipped software, /home is people.",
+    "summary": "Linux paths follow an agreement: /etc holds settings, /var holds changing data, /usr holds installed software, and /home holds people's files.",
     "difficulty": "Beginner",
     "minutes": 32,
     "level": 0,
@@ -70,7 +70,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "help-systems",
     "title": "man, info, and --help",
-    "summary": "The local system documents itself. Learn the sections and you become independent.",
+    "summary": "Your system comes with its own documentation. Learn how its sections work and you can answer most questions yourself.",
     "difficulty": "Beginner",
     "minutes": 24,
     "level": 0,
@@ -79,7 +79,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "terminal-shell",
     "title": "Terminal, console, and shell",
-    "summary": "The terminal displays bytes. The shell interprets your typing. They are not the same program.",
+    "summary": "The terminal shows text on screen. The shell understands what you type. They are two different programs.",
     "difficulty": "Beginner",
     "minutes": 28,
     "level": 1,
@@ -88,7 +88,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "bash-basics",
     "title": "Bash commands, arguments, and the prompt",
-    "summary": "A command line is a program name plus arguments. The prompt is a hint, not part of the command.",
+    "summary": "A command line is a program name followed by arguments. The prompt is only a hint and is not part of the command.",
     "difficulty": "Beginner",
     "minutes": 30,
     "level": 1,
@@ -97,7 +97,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "env-and-path",
     "title": "Environment variables and PATH",
-    "summary": "Child processes inherit environment variables. PATH is the list of directories searched for commands.",
+    "summary": "Programs you start inherit your environment variables. PATH is the list of folders the shell searches for commands.",
     "difficulty": "Beginner",
     "minutes": 28,
     "level": 1,
@@ -106,7 +106,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "quoting-expansion",
     "title": "Quoting, escaping, and expansion",
-    "summary": "The shell rewrites your line before the program sees it: globs, variables, command substitution, word splitting.",
+    "summary": "The shell rewrites your line before the program sees it. It expands wildcards, variables and command substitutions, and splits the result into words.",
     "difficulty": "Beginner",
     "minutes": 32,
     "level": 1,
@@ -115,7 +115,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "inodes-and-links",
     "title": "Inodes, hard links, and symbolic links",
-    "summary": "A filename is a directory entry pointing at an inode. Hard links are extra names. Symlinks are path strings.",
+    "summary": "A file name is an entry in a folder that points to an inode. Hard links are extra names for the same inode. Symlinks just store a path as text.",
     "difficulty": "Intermediate",
     "minutes": 32,
     "level": 2,
@@ -124,7 +124,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "mounts",
     "title": "Mounts and mount points",
-    "summary": "A filesystem is usable only after it is mounted on a directory.",
+    "summary": "You can only use a filesystem after it has been mounted on a folder.",
     "difficulty": "Intermediate",
     "minutes": 28,
     "level": 2,
@@ -133,7 +133,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "fhs-deep-dive",
     "title": "Important directories in depth",
-    "summary": "/etc configuration, /var state, /usr shipped software, /proc and /sys kernel interfaces, /dev devices, /run runtime.",
+    "summary": "/etc holds settings, /var holds changing data, /usr holds installed software, /proc and /sys show the kernel's state, /dev holds devices, and /run holds runtime files.",
     "difficulty": "Beginner",
     "minutes": 30,
     "level": 2,
@@ -142,7 +142,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "users-groups",
     "title": "Users, groups, root, and sudo",
-    "summary": "Identity is a UID and GIDs. Root is UID 0. sudo is controlled delegation.",
+    "summary": "Your identity is a user id (UID) plus group ids (GIDs). Root is UID 0. sudo lets you hand out admin rights in a controlled way.",
     "difficulty": "Beginner",
     "minutes": 30,
     "level": 3,
@@ -151,7 +151,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "mode-bits",
     "title": "Permission bits, chmod, chown, umask",
-    "summary": "Each file has owner, group, and a mode: rwx for user, group, others.",
+    "summary": "Every file has an owner, a group and a mode: read, write and execute permissions for the owner, the group and everyone else.",
     "difficulty": "Beginner",
     "minutes": 34,
     "level": 3,
@@ -160,7 +160,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "special-bits-acl",
     "title": "setuid, setgid, sticky bit, and ACLs",
-    "summary": "Special mode bits change execution identity or deletion rules. ACLs add named users beyond owner/group/other.",
+    "summary": "Special permission bits change who a program runs as, or who may delete files. ACLs let you name extra users beyond owner, group and others.",
     "difficulty": "Intermediate",
     "minutes": 30,
     "level": 3,
@@ -169,7 +169,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "process-model",
     "title": "What is a process?",
-    "summary": "A process is a running program with a PID, memory, file descriptors, and credentials.",
+    "summary": "A process is a running program. It has a PID, its own memory, open files and a user identity.",
     "difficulty": "Beginner",
     "minutes": 32,
     "level": 4,
@@ -178,7 +178,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "jobs-signals",
     "title": "Jobs, foreground, background, signals",
-    "summary": "Job control is a shell feature. Signals are kernel messages to processes.",
+    "summary": "Job control is something the shell does. Signals are short messages the kernel sends to processes.",
     "difficulty": "Intermediate",
     "minutes": 30,
     "level": 4,
@@ -187,7 +187,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "process-control",
     "title": "Monitoring and controlling processes",
-    "summary": "ps, top, nice, and zombie/orphan behavior.",
+    "summary": "ps, top, nice, and how zombie and orphan processes behave.",
     "difficulty": "Intermediate",
     "minutes": 28,
     "level": 4,
@@ -196,7 +196,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "net-fundamentals",
     "title": "IP, TCP, UDP, and ports",
-    "summary": "Hosts have addresses. Processes bind ports. TCP is a connection; UDP is datagrams.",
+    "summary": "Machines have addresses and programs listen on ports. TCP is a connection, and UDP sends separate packets.",
     "difficulty": "Beginner",
     "minutes": 34,
     "level": 5,
@@ -205,7 +205,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "name-resolution",
     "title": "DNS, DHCP, and routing basics",
-    "summary": "DHCP configures an address. DNS maps names. Routing decides the next hop.",
+    "summary": "DHCP gives a machine its address. DNS turns names into addresses. Routing decides where each packet goes next.",
     "difficulty": "Intermediate",
     "minutes": 30,
     "level": 5,
@@ -214,7 +214,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "remote-access",
     "title": "SSH and copying files",
-    "summary": "SSH is the standard encrypted admin channel. Keys beat passwords.",
+    "summary": "SSH is the standard encrypted way to manage machines remotely. Keys are much better than passwords.",
     "difficulty": "Beginner",
     "minutes": 28,
     "level": 5,
@@ -223,7 +223,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "package-managers",
     "title": "Package management",
-    "summary": "Packages are signed bundles with metadata and dependencies, served from repositories.",
+    "summary": "Packages are signed bundles of software with details about what they need. They come from repositories.",
     "difficulty": "Beginner",
     "minutes": 30,
     "level": 6,
@@ -232,7 +232,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "bash-scripting",
     "title": "Bash scripting fundamentals",
-    "summary": "Variables, tests, loops, functions, exit codes, and set -euo pipefail with its caveats.",
+    "summary": "Variables, tests, loops, functions, exit codes, and set -euo pipefail along with its pitfalls.",
     "difficulty": "Intermediate",
     "minutes": 36,
     "level": 7,
@@ -241,7 +241,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "pipes-redirection",
     "title": "Pipes, redirection, and descriptors",
-    "summary": "stdin 0, stdout 1, stderr 2. Pipes connect stdout of one process to stdin of the next.",
+    "summary": "Standard input is 0, standard output is 1 and standard error is 2. A pipe connects one program's output to the next program's input.",
     "difficulty": "Beginner",
     "minutes": 30,
     "level": 7,
@@ -250,7 +250,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "practical-scripts",
     "title": "Practical Bash scripts",
-    "summary": "Backup, log grep, disk check, service check, file organizer, patterns you can adapt.",
+    "summary": "Scripts for backups, searching logs, checking disks, checking services and tidying files. These are patterns you can adapt.",
     "difficulty": "Intermediate",
     "minutes": 32,
     "level": 7,
@@ -259,7 +259,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "systemd",
     "title": "systemd units and services",
-    "summary": "Units describe services, sockets, mounts, timers. systemctl is the control plane.",
+    "summary": "Units describe services, sockets, mounts and timers. systemctl is the tool you use to control them.",
     "difficulty": "Intermediate",
     "minutes": 34,
     "level": 8,
@@ -268,7 +268,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "logs-and-jobs",
     "title": "Logs, cron, and timers",
-    "summary": "journald is the systemd log. cron and systemd timers schedule work.",
+    "summary": "journald is systemd's log. cron and systemd timers run jobs on a schedule.",
     "difficulty": "Intermediate",
     "minutes": 28,
     "level": 8,
@@ -277,7 +277,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "host-config",
     "title": "Hostname, time, locale, SSH server",
-    "summary": "Identity of a machine: name, clock, language, and how admins log in.",
+    "summary": "What makes up a machine's identity: its name, its clock, its language, and how admins log in.",
     "difficulty": "Beginner",
     "minutes": 26,
     "level": 8,
@@ -286,7 +286,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "disks-partitions",
     "title": "Disks, partitions, and filesystem types",
-    "summary": "Block devices are split into partitions with a table (GPT or MBR) and formatted with a filesystem.",
+    "summary": "A disk is divided into partitions using a partition table (GPT or MBR), and each partition is formatted with a filesystem.",
     "difficulty": "Advanced",
     "minutes": 32,
     "level": 9,
@@ -295,7 +295,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "lvm-and-fstab",
     "title": "LVM, fstab, df, and du",
-    "summary": "LVM abstracts disks into flexible volumes. fstab mounts them at boot. df vs du diagnose fullness.",
+    "summary": "LVM turns disks into flexible volumes. fstab mounts them at boot. df and du help you find out why a disk is full.",
     "difficulty": "Advanced",
     "minutes": 30,
     "level": 9,
@@ -304,7 +304,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "linux-security",
     "title": "Linux security model",
-    "summary": "Discretionary permissions, sudo, SSH, MAC (SELinux/AppArmor), firewalls, and least privilege.",
+    "summary": "Normal file permissions, sudo, SSH, mandatory access control (SELinux or AppArmor), firewalls, and giving everything only the access it needs.",
     "difficulty": "Advanced",
     "minutes": 34,
     "level": 10,
@@ -313,7 +313,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "performance-basics",
     "title": "Performance and monitoring",
-    "summary": "Measure CPU, memory, disk, network before changing anything. Load average is a queue length.",
+    "summary": "Measure CPU, memory, disk and network before you change anything. Load average is the length of a queue.",
     "difficulty": "Advanced",
     "minutes": 32,
     "level": 11,
@@ -322,7 +322,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "tcp-and-sockets",
     "title": "TCP internals and Linux sockets",
-    "summary": "Handshake, states, and how Linux represents connections as inodes/sockets.",
+    "summary": "The TCP handshake, connection states, and how Linux represents connections as sockets.",
     "difficulty": "Advanced",
     "minutes": 30,
     "level": 12,
@@ -331,7 +331,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "namespaces-cgroups",
     "title": "Namespaces, cgroups, and containers",
-    "summary": "Containers are processes with isolated namespaces and limited cgroups, not a second kernel.",
+    "summary": "Containers are ordinary processes with their own isolated namespaces and limits set by cgroups. They do not run a second kernel.",
     "difficulty": "Advanced",
     "minutes": 34,
     "level": 13,
@@ -340,7 +340,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "memory-ipc",
     "title": "Virtual memory and IPC",
-    "summary": "Each process has a virtual address space. The kernel maps pages. Processes talk via pipes, sockets, shm, signals.",
+    "summary": "Each process gets its own virtual address space, and the kernel maps memory pages into it. Processes talk to each other through pipes, sockets, shared memory and signals.",
     "difficulty": "Advanced",
     "minutes": 32,
     "level": 13,
@@ -349,7 +349,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "unix-posix",
     "title": "Unix history, POSIX, BSD, and macOS",
-    "summary": "POSIX is the portable contract. BSD and System V are historic Unix branches. macOS is Unix-certified with a BSD userland and a Mach/XNU kernel.",
+    "summary": "POSIX is the agreement that keeps systems compatible. BSD and System V are the two historic branches of Unix. macOS is certified as UNIX, with BSD tools on top of the Mach/XNU kernel.",
     "difficulty": "Intermediate",
     "minutes": 30,
     "level": 14,
@@ -358,7 +358,7 @@ export const catalogTopics: CatalogTopic[] = [
   {
     "slug": "production-linux",
     "title": "Production Linux and DevOps practice",
-    "summary": "Production means change control, observability, backups, least privilege, and reversible deploys.",
+    "summary": "Production means controlled changes, good visibility, backups, least privilege and deploys you can undo.",
     "difficulty": "Advanced",
     "minutes": 30,
     "level": 15,
