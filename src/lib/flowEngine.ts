@@ -54,7 +54,25 @@ export const Flow = (() => {
       };
     });
     const metrics = f.metrics || [...new Set(steps.flatMap((s) => Object.keys(s.m)))];
-    return { title: f.title, nodes, steps, metrics };
+    const flat = fitNodes(Object.values(nodes));
+    // Which packet colours this flow uses, so the legend only explains what appears.
+    const kinds = new Set();
+    steps.forEach((s) => { const sent = new Set(); s.go.flat().forEach((h) => { kinds.add(h.err ? 'err' : sent.has(h.b + '>' + h.a) ? 'back' : 'req'); sent.add(h.a + '>' + h.b); }); });
+    return { title: f.title, nodes, steps, metrics, flat, kinds };
+  }
+
+  // Authors place nodes anywhere in 0-100; stretch what they used to the full stage so nothing sits small in a corner.
+  function fitNodes(list) {
+    const span = (k) => { const v = list.map((n) => n[k]); return [Math.min(...v), Math.max(...v)]; };
+    const [x0, x1] = span('x'), [y0, y1] = span('y');
+    const flat = y1 - y0 < 30;
+    // Only ever spread nodes out (to a margin that keeps badges inside the stage), never squeeze them together.
+    const X0 = Math.min(x0, 3), X1 = Math.max(x1, 97), Y0 = Math.min(y0, 14), Y1 = Math.max(y1, 92);
+    list.forEach((n) => {
+      n.x = x1 - x0 < 1 ? 50 : X0 + ((n.x - x0) / (x1 - x0)) * (X1 - X0);
+      n.y = flat ? 50 + (n.y - (y0 + y1) / 2) * 1.6 : Y0 + ((n.y - y0) / (y1 - y0)) * (Y1 - Y0);
+    });
+    return flat;
   }
 
   // What the stage shows at step i: everything introduced so far, minus what was hidden or cut.
@@ -118,6 +136,7 @@ export const Flow = (() => {
     const el = document.createElement('section');
     el.className = 'flow' + (opts.compact ? ' compact' : '');
     el.dataset.skin = opts.skin || 'dots';
+    if (F.flat) el.dataset.shape = 'flat';
     const style = LINK[el.dataset.skin] || 'curve';
     el.tabIndex = 0;
     el.setAttribute('aria-label', `Walkthrough: ${F.title}`);
@@ -130,7 +149,7 @@ export const Flow = (() => {
           <svg class="flow-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
           ${Object.values(F.nodes).map((n) => `<div class="fn k-${shapeOf(n.icon)}" data-n="${n.id}" style="left:${n.x}%;top:${n.y}%;--f-nc:var(--f${ORDER[n.k % 8]})"><span class="fi"><b>${esc(n.icon)}</b></span><span class="fl">${esc(n.label)}</span><span class="fb"></span></div>`).join('')}
           <div class="flow-fx"></div></div>
-          ${opts.compact ? '' : '<div class="flow-legend"><span class="lg req">request</span><span class="lg back">reply</span><span class="lg err">failure</span></div>'}
+          ${opts.compact || F.kinds.size < 2 ? '' : `<div class="flow-legend">${[['req', 'going out'], ['back', 'coming back'], ['err', 'fails']].filter(([k]) => F.kinds.has(k)).map(([k, l]) => `<span class="lg ${k}">${l}</span>`).join('')}</div>`}
         </div>
         <div class="flow-panel" aria-live="polite"></div>
       </div>

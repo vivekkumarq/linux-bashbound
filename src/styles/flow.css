@@ -180,4 +180,39 @@
 .flow.compact .flow-line { padding: 8px 8px 10px; }
 .flow.compact .flow-line span { display: none; }
 .flow.compact .flow-line li { flex-basis: 40px; }
+/* ---------- Calmer, larger stage (Dec 2026): one plain background, bigger nodes and labels, no watermark ---------- */
+.flow .flow-stage, .flow[data-skin] .flow-stage { background-color: color-mix(in srgb, var(--f-bg) 55%, var(--f-surface)); background-image: radial-gradient(var(--f-dot) 1px, transparent 1.2px); background-size: 22px 22px; }
+.flow-stage[data-mark]::after { display: none; }
+.flow .flow-links path:not(.on, .dead) { stroke: color-mix(in srgb, var(--f-ink) 26%, transparent); stroke-width: 2; stroke-dasharray: none; filter: none; }
+.flow .flow-links path.on { stroke-width: 3; }
+.flow .fi { width: 64px; height: 64px; font-size: 1.85em; border-radius: 18px; border-width: 2px; background: color-mix(in srgb, var(--f-nc) 14%, var(--f-surface)); box-shadow: 0 3px 10px color-mix(in srgb, var(--f-ink) 10%, transparent); }
+.flow .k-person .fi, .flow .k-orb .fi { border-radius: 50%; }
+.flow .k-orb .fi { box-shadow: 0 0 0 5px color-mix(in srgb, var(--f-nc) 14%, transparent); }
+.flow .k-router .fi { width: 54px; height: 54px; border-radius: 14px; margin: 5px 0; }
+.flow .k-queue .fi { width: 92px; height: 54px; border-radius: 27px; background: repeating-linear-gradient(90deg, transparent 0 15px, color-mix(in srgb, var(--f-nc) 22%, transparent) 15px 17px), color-mix(in srgb, var(--f-nc) 14%, var(--f-surface)); }
+.flow .k-store .fi { border-radius: 50% / 24%; }
+.flow .k-cache .fi { width: 72px; border: 0; border-radius: 0; background: var(--f-nc); box-shadow: none; }
+.flow .k-cache .fi::before { background: color-mix(in srgb, var(--f-nc) 14%, var(--f-surface)); }
+.flow .fn.hot::before { width: 64px; height: 64px; }
+.flow .fl { font-size: .82em; padding: 4px 10px; max-width: 11em; border-radius: 8px; border-color: color-mix(in srgb, var(--f-nc) 45%, var(--f-line)); }
+.flow .fb { font-size: .74em; padding: 3px 9px; }
+.flow .fchip { font-size: .76em; padding: 4px 10px; }
+.flow .flow-legend { font-size: .68rem; }
+.flow .fp-say { font-size: .95rem; line-height: 1.65; }
+.flow .flow-panel h4 { font-size: 1.18rem; }
+.flow .flow-line span { font-size: .72rem; }
+/* A flow laid out in one row gets a short, wide stage instead of a tall, mostly empty one */
+.flow[data-shape="flat"] .flow-stage { aspect-ratio: 2.6 / 1; min-height: 190px; }
+.flow[data-shape="flat"] .flow-canvas { inset: 24% 9% 30%; }
+@container flow (min-width: 1000px) { .flow:not([data-shape="flat"]) .flow-stage { aspect-ratio: 1.9 / 1; } .flow[data-shape="flat"] .flow-stage { aspect-ratio: 3.4 / 1; } }
+@container stage (max-width: 520px) {
+  .flow .fi { width: 42px; height: 42px; font-size: 1.15em; border-radius: 12px; }
+  .flow .k-router .fi { width: 34px; height: 34px; border-radius: 9px; }
+  .flow .k-queue .fi { width: 60px; height: 36px; }
+  .flow .k-cache .fi { width: 46px; }
+  .flow .fn.hot::before { width: 42px; height: 42px; }
+  .flow .fl { font-size: .64em; padding: 2px 6px; max-width: 78px; }
+  .flow .fchip, .flow .fb { font-size: .62em; }
+  .flow[data-shape="flat"] .flow-stage { aspect-ratio: 1.8 / 1; }
+}
 @media (prefers-reduced-motion: reduce) { .flow * { animation: none !important; transition: none !important; } }
