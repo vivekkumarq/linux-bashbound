@@ -202,7 +202,7 @@
 .flow .flow-panel h4 { font-size: 1.18rem; }
 .flow .flow-line span { font-size: .72rem; }
 /* A flow laid out in one row gets a short, wide stage instead of a tall, mostly empty one */
-.flow[data-shape="flat"] .flow-stage { aspect-ratio: 2.6 / 1; min-height: 190px; }
+.flow[data-shape="flat"] .flow-stage { aspect-ratio: 2.6 / 1; min-height: 0; } /* a min-height here would force the box wider than a phone screen */
 .flow[data-shape="flat"] .flow-canvas { inset: 24% 9% 30%; }
 @container flow (min-width: 1000px) { .flow:not([data-shape="flat"]) .flow-stage { aspect-ratio: 1.9 / 1; } .flow[data-shape="flat"] .flow-stage { aspect-ratio: 3.4 / 1; } }
 @container stage (max-width: 520px) {
