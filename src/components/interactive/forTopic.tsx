@@ -4,7 +4,7 @@ import { FlowDiagram } from "./FlowDiagram";
 import { Walkthrough } from "./Walkthrough";
 import { walkthroughs } from "../../data/walkthroughs";
 import { FilesystemTree } from "./FilesystemTree";
-import { FdDiagram, ProcessDiagram, UnixCompare } from "../Diagrams";
+import { FdDiagram, UnixCompare } from "../Diagrams";
 
 /**
  * Which interactive explainer belongs on which lesson.
@@ -25,12 +25,7 @@ const BY_SLUG: Record<string, () => ReactNode> = {
       <FlowDiagram id="pipe-flow" />
     </>
   ),
-  "process-model": () => (
-    <>
-      <ProcessDiagram />
-      <FlowDiagram id="process-lifecycle" />
-    </>
-  ),
+  "process-model": () => <FlowDiagram id="process-lifecycle" />,
   "jobs-signals": () => <FlowDiagram id="process-lifecycle" />,
   "process-control": () => <FlowDiagram id="process-lifecycle" />,
   "name-resolution": () => <FlowDiagram id="dns-request" />,
