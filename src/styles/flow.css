@@ -129,7 +129,7 @@
 .fp-nav .pri { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--f-cc, var(--f0)), color-mix(in srgb, var(--f-cc, var(--f0)) 45%, var(--f1))); }
 .fp-nav .pri:hover { filter: brightness(1.08); }
 .fp-keys { color: var(--f-muted); font-size: .72rem; }
-.fp-keys kbd { margin-right: 2px; }
+.fp-keys kbd { margin-right: 2px; font-size: inherit; }
 .flow-line { list-style: none; margin: 0; padding: 12px 10px 12px; display: flex; overflow-x: auto; border-top: 1px solid var(--f-line); scrollbar-width: thin; }
 .flow-line li { flex: 1 0 84px; position: relative; }
 .flow-line li::before { content: ''; position: absolute; top: 13px; left: -50%; right: 50%; height: 3px; background: var(--f-line); border-radius: 2px; }
