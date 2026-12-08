@@ -16,7 +16,7 @@
 .flow { --req: var(--f2); --back: var(--f5); --err: var(--f-bad); container: flow / inline-size; position: relative; margin: 0 0 1.6em; border: 1px solid var(--f-line); border-radius: 22px; background: var(--f-surface); box-shadow: var(--f-shadow); overflow: hidden; outline-offset: 3px; }
 .flow:focus-visible { border-radius: 22px; }
 .flow-head { display: flex; align-items: center; gap: 10px; padding: 11px 14px 11px 16px; border-bottom: 1px solid var(--f-line); }
-.flow-kicker { flex: none; font-family: var(--f-mono); font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--f-cc, var(--f-accent)); background: color-mix(in srgb, var(--f-cc, var(--f-accent)) 13%, transparent); padding: 3px 9px; border-radius: 99px; }
+.flow-kicker { flex: none; font-family: var(--f-mono); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--f-cc, var(--f-accent)); background: color-mix(in srgb, var(--f-cc, var(--f-accent)) 13%, transparent); padding: 3px 9px; border-radius: 99px; }
 .flow.compact .flow-kicker { color: #f43f5e; background: rgba(244, 63, 94, .12); }
 .flow-title { flex: 1; min-width: 0; font-family: var(--f-head); font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .flow-ctl { display: flex; gap: 6px; flex: none; }
@@ -27,7 +27,7 @@
 .flow.paused .i-play, .flow.paused .l-play { display: inline; }
 .flow-metrics { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 14px 0; }
 .fm { min-width: 104px; padding: 5px 11px; border: 1px solid var(--f-line); border-radius: 10px; background: var(--f-bg); transition: border-color .3s, background .3s; }
-.fm small { display: block; font-family: var(--f-mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--f-muted); }
+.fm small { display: block; font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--f-muted); }
 .fm b { font-family: var(--f-mono); font-size: .92rem; }
 .fm.changed { border-color: var(--f-accent); background: var(--f-accent-soft); animation: bump .45s ease; }
 .fm.bad b { color: var(--f-bad); } .fm.good b { color: var(--f-good); }
@@ -107,7 +107,7 @@
 .fchip.dn { transform: translate(-50%, 50%); }
 .fchip.back { --c: var(--back); } .fchip.err { --c: var(--err); color: var(--f-bad); }
 @keyframes chip { from { opacity: 0; scale: .6; } }
-.flow-legend { position: absolute; left: 12px; bottom: 9px; display: flex; gap: 12px; font-family: var(--f-mono); font-size: .62rem; color: var(--f-muted); }
+.flow-legend { position: absolute; left: 12px; bottom: 9px; display: flex; gap: 12px; font-family: var(--f-mono); font-size: .7rem; color: var(--f-muted); }
 .lg::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: var(--req); }
 .lg.back::before { background: var(--back); } .lg.err::before { background: var(--err); }
 .flow-panel { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px 16px; border-top: 1px solid var(--f-line); }
@@ -128,7 +128,7 @@
 .fp-nav button:hover:not(:disabled) { border-color: var(--f-accent); }
 .fp-nav .pri { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--f-cc, var(--f0)), color-mix(in srgb, var(--f-cc, var(--f0)) 45%, var(--f1))); }
 .fp-nav .pri:hover { filter: brightness(1.08); }
-.fp-keys { color: var(--f-muted); font-size: .66rem; }
+.fp-keys { color: var(--f-muted); font-size: .72rem; }
 .fp-keys kbd { margin-right: 2px; }
 .flow-line { list-style: none; margin: 0; padding: 12px 10px 12px; display: flex; overflow-x: auto; border-top: 1px solid var(--f-line); scrollbar-width: thin; }
 .flow-line li { flex: 1 0 84px; position: relative; }
@@ -167,9 +167,9 @@
   .k-store .fi { border-radius: 50% / 24%; }
   .k-store .fi::before { height: 10px; }
   .fn.hot::before { width: 34px; height: 34px; }
-  .fl { font-size: .56em; padding: 1px 5px; max-width: 66px; }
-  .fchip { font-size: .58em; padding: 2px 6px; }
-  .fb { font-size: .58em; }
+  .fl { font-size: .62em; padding: 1px 5px; max-width: 66px; }
+  .fchip { font-size: .66em; padding: 2px 6px; }
+  .fb { font-size: .66em; }
 }
 @container flow (min-width: 1000px) { .flow-stage { aspect-ratio: 2.1 / 1; } }
 @container flow (min-width: 640px) { .flow.compact .flow-stage { aspect-ratio: 2.4 / 1; } }
@@ -211,8 +211,8 @@
   .flow .k-queue .fi { width: 60px; height: 36px; }
   .flow .k-cache .fi { width: 46px; }
   .flow .fn.hot::before { width: 42px; height: 42px; }
-  .flow .fl { font-size: .64em; padding: 2px 6px; max-width: 78px; }
-  .flow .fchip, .flow .fb { font-size: .62em; }
+  .flow .fl { font-size: .68em; padding: 2px 6px; max-width: 78px; }
+  .flow .fchip, .flow .fb { font-size: .68em; }
   .flow[data-shape="flat"] .flow-stage { aspect-ratio: 1.8 / 1; }
 }
 @media (prefers-reduced-motion: reduce) { .flow * { animation: none !important; transition: none !important; } }
