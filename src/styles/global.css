@@ -1107,7 +1107,7 @@ kbd {
 @media (max-width: 980px) {
   .hide-sm { display: none !important; }
   .filters { grid-template-columns: 1fr; }
-  .sheet-table td:first-child { white-space: normal; }
+  .sheet-table td:first-child { white-space: normal; overflow-wrap: anywhere; }
   .learn-layout {
     grid-template-columns: minmax(0, 1fr);
   }

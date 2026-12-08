@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const layers = [
   { id: "apps", title: "Applications", text: "Editors, web servers, browsers and your own scripts. They run as ordinary programs, with no direct access to the hardware." },
@@ -77,6 +77,7 @@ export function FdDiagram() {
   // Right-hand targets, one box per distinct place streams 1 and 2 go.
   const outs = [...new Set([mode.to[1], mode.to[2]])];
   const outY = (e: End) => (outs.length === 1 ? 137 : e === mode.to[1] ? 98 : 172);
+  const narrow = useNarrow();
   return (
     <div className="diagram fd-diagram">
       <p className="kicker">Interactive</p>
@@ -89,6 +90,7 @@ export function FdDiagram() {
         ))}
       </div>
       <pre className="fd-cmd">$ {mode.cmd}</pre>
+      {narrow ? <FdTall mode={mode} label={label} outs={outs} /> : (
       <svg viewBox="0 0 640 220" role="img" aria-label={`Streams for: ${mode.cmd}`}>
         <defs>
           <marker id="fd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -126,9 +128,59 @@ export function FdDiagram() {
           </g>
         ))}
       </svg>
+      )}
       <p>{mode.say}</p>
       <p className="muted">Every program starts with these three numbered streams already open. The shell sets up where they point before the program runs, which is why the program itself never needs to know.</p>
     </div>
+  );
+}
+
+// On a phone the side-by-side drawing would shrink its labels to about 6px, so phones get the
+// same picture stacked top to bottom: input, then the program, then where its output goes.
+function useNarrow() {
+  const q = "(max-width: 560px)";
+  const [narrow, setNarrow] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const on = () => setNarrow(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return narrow;
+}
+
+function FdTall({ mode, label, outs }: { mode: (typeof FD_MODES)[number]; label: (e: End) => string; outs: End[] }) {
+  const sock = [142, 180, 218];
+  const boxX = (e: End) => (outs.length === 1 ? 170 : e === mode.to[1] ? 90 : 250);
+  return (
+    <svg viewBox="0 0 340 360" role="img" aria-label={`Streams for: ${mode.cmd}`}>
+      <defs>
+        <marker id="fd-arrow-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="85" y="8" width="170" height="44" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" />
+      <text x="170" y="36" textAnchor="middle" fill="var(--text)" fontSize="15">{label(mode.to[0])}</text>
+      <path d="M170 52 L170 90" stroke="var(--accent)" strokeWidth="2" fill="none" markerEnd="url(#fd-arrow-t)" />
+      <rect x="55" y="92" width="230" height="148" rx="12" fill="var(--surface)" stroke="var(--accent)" strokeWidth="1.5" />
+      <text x="170" y="114" textAnchor="middle" fill="var(--muted)" fontSize="13">{mode.cmd.split(" ")[0]} (the program)</text>
+      {sock.map((y, i) => (
+        <g key={i}>
+          <rect x="85" y={y - 15} width="170" height="30" rx="7" fill="var(--surface-2)" stroke={i === 2 ? "var(--danger)" : "var(--border-strong)"} />
+          <text x="170" y={y + 5} textAnchor="middle" fill="var(--text)" fontSize="14" fontFamily="var(--font-mono, monospace)">{FD_NAMES[i]}</text>
+        </g>
+      ))}
+      {[1, 2].map((fd) => {
+        const from = fd === 1 ? 130 : 210, to = boxX(mode.to[fd]) + (outs.length === 1 ? (fd === 1 ? -20 : 20) : 0);
+        return <path key={fd} d={`M${from} 240 C ${from} 270, ${to} 270, ${to} 298`} stroke={fd === 2 ? "var(--danger)" : "var(--accent)"} strokeWidth="2" fill="none" markerEnd="url(#fd-arrow-t)" />;
+      })}
+      {outs.map((e) => (
+        <g key={e}>
+          <rect x={boxX(e) - 75} y="300" width="150" height="44" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)" />
+          <text x={boxX(e)} y="328" textAnchor="middle" fill="var(--text)" fontSize="15">{label(e)}</text>
+        </g>
+      ))}
+    </svg>
   );
 }
 

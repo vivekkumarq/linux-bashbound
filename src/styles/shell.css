@@ -288,7 +288,7 @@
   }
 
   .bb-item b {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
@@ -325,7 +325,7 @@
 
 @media (max-width: 460px) {
   .bb-item b {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 
@@ -392,7 +392,7 @@
 .lvl-count {
   flex: none;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
 }

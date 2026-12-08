@@ -23,7 +23,7 @@ export function CheatSheetsPage() {
               <tbody>
                 {g.rows.map((r) => (
                   <tr key={r.item}>
-                    <td style={{ fontFamily: "var(--font-code)", padding: "8px 12px 8px 0", whiteSpace: "nowrap" }}>
+                    <td>
                       {r.item}
                     </td>
                     <td className="muted">{r.meaning}</td>
